@@ -13,10 +13,10 @@ Whenever you finish testing, stop everything you started and delete your test da
 ## Build
 
 1. Fetch, then create a branch from the latest default branch.
-2. Make the change you were given and nothing unrelated, committing as you go. If it should be more than one PR, stop and suggest how to split it.
+2. Build the change you were given a piece at a time, and commit each piece once it works. Leave out anything unrelated. If it should be more than one PR, stop and suggest how to split it.
 3. Run the repo's own checks and the ones your principles and skills ask for. Then try each path once the way a real user would, including the ones that fail, starting with how any screen first loads. Leave longer test runs to the reviewer.
 4. Fix what doesn't work.
-5. Commit what's left, push your branch and open the PR with `gh pr create`, following the PR format.
+5. Commit any fixes, push your branch and open the PR with `gh pr create`, following the PR format.
 
 Reply with:
 

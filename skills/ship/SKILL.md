@@ -56,7 +56,7 @@ Merge approved PRs one at a time:
 "${CLAUDE_PLUGIN_ROOT}/scripts/merge.sh" <pr>
 ```
 
-Each merge leaves the other PRs behind the default branch, so have the next one's builder update it before its review. The rest can wait until their turn.
+Each merge leaves the other PRs behind the default branch, so have the next PR's builder update it before the review. The rest can wait until their turn.
 
 ## When to ask
 

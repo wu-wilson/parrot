@@ -6,7 +6,9 @@ user-invocable: false
 
 # Design
 
-Keep the UI clean and calm, with a clear visual hierarchy. Get the spacing, alignment and transitions right. If the project has its own design system, that comes first.
+Keep the UI clean and calm, with a clear visual hierarchy. Get the spacing, alignment and transitions right.
+
+If the project has its own design system, that comes first. For anything it doesn't cover, follow how a product the user has named does it, or choose the plainest version that works.
 
 ## Responsive layout
 
@@ -28,7 +30,7 @@ Follow Nielsen's 10 usability heuristics and the Laws of UX. These matter most:
 - **Visual hierarchy:** give each screen one primary action, and keep every other button quieter than the content around it.
 - **User control:** offer undo or a way out, and save confirmation dialogs for destructive actions.
 - **Error recovery:** say what went wrong and what to do next, and keep the user's input.
-- **Accessibility:** meet WCAG AA contrast, make everything work from the keyboard in a simple way, with visible focus states, and respect reduced motion.
+- **Accessibility:** meet WCAG AA contrast, give everything basic keyboard support with visible focus states, and respect reduced motion.
 
 ## Interactions
 
@@ -43,8 +45,6 @@ When something opens, closes, moves or disappears, check each of these:
 ## AI design clichés
 
 Every color, border, background, shadow and icon needs a job. If the screen works just as well without it, take it out.
-
-When the project has nothing like what you're adding, look at how a product the user has named does it. If they haven't named one, choose the plainest version that works.
 
 Leave these out unless the user asks for them:
 
