@@ -75,6 +75,8 @@ For anything else, make the most sensible choice and keep going.
 
 ## Finish
 
-Once everything has merged, pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own. Then remove the worktrees and local branches made for this task, including any from an earlier run, and nothing else.
+Once everything has merged, pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own.
+
+Then delete everything this task left behind, including from an earlier run: its worktrees, local branches, test databases and temp files. Keep the test scripts, since the next task may reuse them, and leave anything you're not sure the task made.
 
 End with a report that links to each merged PR and covers how it was tested, what couldn't be checked, the choices you made along the way, the problems that didn't block a merge and anything left to do.
