@@ -36,6 +36,8 @@ List the files each PR will touch, so you can tell which ones can run at the sam
 
 Start a new `wstack:builder` for each PR, and give it the goal, the change it owns and the files it should touch. Give every agent, reviewers included, its own ports, and its own test database if the app needs one, because several may run it at once. If a builder tells you its change is too big, split it into more PRs.
 
+Builders and reviewers already know how to test, push and open PRs, so only tell them what's particular to this task.
+
 If a PR has to wait for another, start its builder as soon as that one is open, and say which PR it builds on. Tell the waiting builder whenever that PR changes, and again once it merges so it can open its own.
 
 ## Review
