@@ -4,6 +4,6 @@ Wrong docs are worse than no docs, because people trust them. When your change m
 
 Search the repo for whatever you changed, since the docs that mention it can be far from the code. If they include commands or steps, run them to make sure they still work.
 
-Describe how things work now, not what you changed. The PR already covers that, and a line like "search now works offline too" only makes sense to someone who knew the old version.
+Docs should read as a cohesive whole, not a changelog. Describe how things work now, fold each change into the section it belongs in, and don't give it more weight than what's around it.
 
 Keep docs short, and delete any that no longer help.
