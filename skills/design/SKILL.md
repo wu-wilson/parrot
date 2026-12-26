@@ -42,18 +42,18 @@ When something opens, closes, moves or disappears, check each of these:
 
 ## AI design clichés
 
-Every color, border, background, shadow and icon needs a job. If the screen works just as well without one, take it out.
+Every color, border, background, shadow and icon needs a job. If the screen works just as well without it, take it out.
 
 When the project has nothing like what you're adding, look at how a product the user has named does it. If they haven't named one, choose the plainest version that works.
 
 Leave these out unless the user asks for them:
 
 - glassmorphism, gradients and glows
-- pills and tinted chips for tags, badges and statuses
+- pills and tinted chips, including tags, badges and buttons
 - purple or indigo as the default accent color
 - nested cards, and cards with a colored accent border on one side
 - oversized border radii and heavy drop shadows
-- emoji, sparkle icons, or an icon beside every heading
+- emoji, sparkle icons and icons beside headings
 - eyebrows, the small labels above headings
 - status dots and dot separators
-- scroll animations and hover lift on everything
+- scroll animations and hover lift
