@@ -38,7 +38,7 @@ When something opens, closes, moves or disappears, check each of these:
 
 - **Focus:** it lands somewhere sensible and never gets lost.
 - **Escape:** it only closes what's on top, and never loses what was typed somewhere else.
-- **Double taps:** the second tap can't hit whatever just appeared under the finger.
+- **Double taps:** a normal double tap can't hit whatever just appeared under the finger.
 - **Short screens:** everything can still be reached at 390 by 400px, and after the phone is rotated.
 - **Scrolling:** the page stays where the user left it.
 
