@@ -38,7 +38,7 @@ Start a new `wstack:builder` for each PR, and give it the goal, the change it ow
 
 Builders and reviewers already know how to test, push and open PRs, so only tell them what's particular to this task.
 
-If a PR has to wait for another, start its builder as soon as that one is open, and say which PR it builds on. Tell the waiting builder whenever that PR changes, and again once it merges so it can open its own.
+If a PR has to wait for another, start its builder as soon as that one is open, and say which PR it builds on. Tell the waiting builder whenever that PR changes, and again once it merges, so the builder can open its own.
 
 ## Review
 
