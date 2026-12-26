@@ -13,7 +13,7 @@ Whenever you finish testing, stop everything you started and delete your test da
 ## Build
 
 1. Fetch, then create a branch from the latest default branch.
-2. Make the change you were given and nothing unrelated. If the PR goes over the limit in `keep-prs-small.md` and can be split, stop and suggest how.
+2. Make the change you were given and nothing unrelated. If it should be more than one PR, stop and suggest how to split it.
 3. Run the repo's own checks and the ones your principles and skills ask for. Then try each path once the way a real user would, including the ones that fail, starting with how any screen first loads. Leave longer test runs to the reviewer.
 4. Fix what doesn't work.
 5. Commit, push your branch and open the PR with `gh pr create`, following the PR format.

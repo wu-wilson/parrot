@@ -1,3 +1,5 @@
 # Keep PRs small
 
-Each PR should make a single change that works on its own, and stay within 200 changed lines so it can be reviewed properly. Lockfiles, generated files and deleted code don't count toward that. Only go over when a split would leave a piece that doesn't work by itself.
+Each PR should be a single, complete change that can be merged on its own and comes with its own proof. If the work is more than one change, give each its own PR.
+
+Inside a PR, make small commits that each leave the code working. Put them in the order that's easiest to check, like clearing out unused code or refactoring before you add something new.

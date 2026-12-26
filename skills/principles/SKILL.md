@@ -10,7 +10,7 @@ Each principle matters at a certain point in the work. When you reach that point
 
 | When | Read |
 | --- | --- |
-| Splitting a task, or working on a PR that's getting big | `keep-prs-small.md` |
+| Splitting a task into PRs, or a PR into commits | `keep-prs-small.md` |
 | Building something new, or adding a new kind of data | `start-with-the-data.md` |
 | Making a choice users will notice | `put-users-first.md` |
 | Adding to or changing existing code | `delete-first.md` |

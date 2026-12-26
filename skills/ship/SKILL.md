@@ -14,7 +14,7 @@ Builders write the code and reviewers approve it. Your job is to run the work, s
 
 Protect your context window, because a long run will fill it. Let the subagents read the code, diffs and logs, and have them report back with a short summary and the few lines that prove it. If something doesn't add up, read that part yourself.
 
-Keep a list of every PR, its status and anything the final report needs, and if your context gets compacted, check that list against GitHub before you carry on.
+Keep a list of every PR, its status and anything the cleanup or final report needs, and if your context gets compacted, check that list against GitHub before you carry on.
 
 ## Split
 
@@ -34,7 +34,7 @@ List the files each PR will touch, so you can tell which ones can run at the sam
 
 ## Build
 
-Start a new `wstack:builder` for each PR, and give it the goal, the change it owns and the files it should touch. Give every agent, reviewers included, its own ports, and its own test database if the app needs one, because several may run it at once. If a builder tells you its change is too big, split it into more PRs.
+Start a new `wstack:builder` for each PR, and give it the goal, the change it owns and the files it should touch. Give every agent, reviewers included, its own ports, and its own test database if the app needs one, because several may run it at once. If a builder tells you its change should be more than one PR, split it.
 
 Builders and reviewers already know how to test, push and open PRs, so only tell them what's particular to this task.
 
@@ -75,8 +75,8 @@ For anything else, make the most sensible choice and keep going.
 
 ## Finish
 
-Once everything has merged, pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own.
+Once everything has merged, delete whatever this task left behind, including anything from an earlier run: its worktrees, local branches, test databases and temp files. Keep the test scripts, since the next task may reuse them, and leave anything you're not sure the task made.
 
-Then delete everything this task left behind, including from an earlier run: its worktrees, local branches, test databases and temp files. Keep the test scripts, since the next task may reuse them, and leave anything you're not sure the task made.
+Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own.
 
 End with a report that links to each merged PR and covers how it was tested, what couldn't be checked, the choices you made along the way, the problems that didn't block a merge and anything left to do.
