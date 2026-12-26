@@ -44,9 +44,11 @@ When something opens, closes, moves or disappears, check each of these:
 
 ## AI design clichés
 
+The look you're following comes first, so this only covers what isn't part of it.
+
 Every color, border, background, shadow and icon needs a job. If the screen works just as well without it, take it out.
 
-Leave these out unless the user asks for them or they're part of the look you're following:
+Leave these out too:
 
 - glassmorphism, gradients and glows
 - pills and tinted chips, even for tags, badges and buttons
