@@ -6,9 +6,9 @@ user-invocable: false
 
 # Design
 
-Keep the UI clean and calm, with a clear visual hierarchy. Get the spacing, alignment and transitions right.
+Follow the look the user asks for, even if that means mirroring another product. If they haven't asked for one, match what the project already has.
 
-If the project has its own design system, that comes first. For anything the project doesn't have yet, do it the way a product the user has named does, or choose the plainest version that works.
+Whatever the look, keep a clear visual hierarchy and get the spacing, alignment and transitions right.
 
 ## Responsive layout
 
@@ -46,7 +46,7 @@ When something opens, closes, moves or disappears, check each of these:
 
 Every color, border, background, shadow and icon needs a job. If the screen works just as well without it, take it out.
 
-Leave these out unless the user asks for them:
+Leave these out unless the user asks for them or they're part of the look you're following:
 
 - glassmorphism, gradients and glows
 - pills and tinted chips, even for tags, badges and buttons

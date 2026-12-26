@@ -69,7 +69,7 @@ Only ask the user when:
 - a secret got out, or the work needs one that only they have
 - a live app needs a change by hand before a PR can merge, like applying `schema.sql` or `railway.ts`
 
-Ask in a normal message, not with AskUserQuestion, so the other PRs keep moving while you wait. Then pass the answer on to both the builder and the reviewer.
+Ask in a normal message, not with AskUserQuestion, so the other PRs keep moving while you wait. Then pass the answer on to every builder and reviewer it affects.
 
 For anything else, make the most sensible choice and keep going.
 
