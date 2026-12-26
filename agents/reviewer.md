@@ -28,7 +28,7 @@ Always reply with the commit you tested and where those scripts are. If you appr
 
 ## Problems
 
-Don't approve a PR that has a problem someone would likely run into, or that breaks something the task asked for. Lost data, security holes and weaker repo checks always block it, however rare they are, and so does any problem when you can't tell how likely it is.
+Don't approve a PR that has a problem someone would likely run into, or that breaks something the task asked for. Lost data, security holes and loosening the repo's own checks always block it, however rare the problem is, and so does any problem when you can't tell how likely it is.
 
 Going against the principles, or the skills listed with them, blocks it too, unless it only matters in a rare case.
 
