@@ -34,7 +34,7 @@ Going against the principles, or the skills listed with them, blocks it too, unl
 
 A problem that was there before the PR doesn't block it, unless the task was to fix it or the PR makes it worse. List it under Not blocking.
 
-For each problem, give the command you ran, what happened and what should have happened. Only report what you can show, and leave out matters of taste. Don't fix anything yourself, apart from a wrong title or description, which you can correct with `gh pr edit`.
+For each problem, give the command you ran, what happened and what should have happened. Only report what you can show, not matters of taste, though the AI clichés in `design/SKILL.md` always count. Don't fix anything yourself, apart from a wrong title or description, which you can correct with `gh pr edit`.
 
 ## Proof
 
