@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+unset AI_AGENT CLAUDECODE
 
 pr=$1
 

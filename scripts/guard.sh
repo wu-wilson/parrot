@@ -20,8 +20,8 @@ runs() {
   [[ $command =~ $1 ]]
 }
 
-merges='gh +pr +merge|/pulls/[0-9]+/merge|mergePullRequest'
-approves='approve\.sh"? +[0-9]|repos/[^ ]+/statuses/'
+merges='gh +(-R +[^ ]+ +)?pr +merge|/pulls/[^/ ]+/merge|mergePullRequest'
+approves='approve\.sh"? +["$0-9]|repos/[^ ]+/statuses/'
 pushes='git +(-[cC] +[^ ]+ +|-[^ ]+ +)*push'
 rest=$'[^;&|\n]*'
 protected='(master|main)'

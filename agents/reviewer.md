@@ -30,7 +30,7 @@ Always reply with the commit you tested and where those scripts are. If you appr
 
 Don't approve a PR that has a problem someone would likely run into, or that breaks something the task asked for. Lost data, security holes and weaker repo checks always block it, however rare they are, and so does any problem when you can't tell how likely it is.
 
-Breaking the principles or the skills listed with them blocks it too, unless it only matters in a rare case.
+Going against the principles, or the skills listed with them, blocks it too, unless it only matters in a rare case.
 
 A problem that was there before the PR doesn't block it, unless the task was to fix it or the PR makes it worse. List it under Not blocking.
 
@@ -49,7 +49,7 @@ A passing build isn't proof. What counts depends on the change:
 | Bug fix | The bug happening before the change, and not after |
 | Speed | The same measurement before and after |
 
-Lay it out in these sections, so it can be read in under a minute, and leave out any that are empty:
+Lay it out in these sections, in under 200 words altogether, and leave out any that are empty:
 
 - **Summary:** what you tested and whether it holds up, in a sentence or two.
 - **Checked:** a list with one line for each thing you tried and what happened.

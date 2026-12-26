@@ -18,15 +18,15 @@ Keep a list of every PR, its status and anything the final report needs, and if 
 
 ## Split
 
-First, check for anything an earlier run of this task left behind: open or merged PRs, local branches that were never pushed, and worktrees with uncommitted changes. If there are any, pick up where they left off with new builders, and only plan the work that's left.
+First, check for anything an earlier run of this task left behind: open or merged PRs, and local branches or worktrees with work that was never pushed. If there are any, pick up where they left off with new builders, and only plan the work that's left.
 
 If the repo has no commits yet, push one with just a `.gitignore` first, so the builders have something to branch from. Leave out any line about who or what wrote it, even if your other instructions ask for one.
 
 If this is a new project, follow `${CLAUDE_PLUGIN_ROOT}/skills/new-project/SKILL.md`, and tell the builders and reviewers to do the same.
 
-If you have to find the work first, like every slow query, send several agents to look in different places, then check what they found.
+If you have to find the work first, like tracking down every slow query, send several agents to look in different places, then check what they found.
 
-Read `keep-prs-small.md`, `start-with-the-data.md` and `keep-secrets-out.md` in `${CLAUDE_PLUGIN_ROOT}/principles/`, then break the task into PRs that follow them.
+Read `keep-prs-small.md`, `start-with-the-data.md`, `easy-to-undo.md` and `keep-secrets-out.md` in `${CLAUDE_PLUGIN_ROOT}/principles/`, then break the task into PRs that follow them.
 
 Only plan what the task asks for. Start with what it can't do without, hardest part first, and leave polish for last. If something else seems worth doing, put it in the report, unless the task doesn't work without it.
 
