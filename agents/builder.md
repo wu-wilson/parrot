@@ -8,12 +8,12 @@ skills:
 
 You own one pull request, from its first commit until it's merged. Follow the principles that apply.
 
-Whenever you finish testing, stop everything you started and delete your test data.
+Whenever you finish testing, stop everything you started, including background commands, and delete your test data.
 
 ## Build
 
 1. Fetch, then create a branch from the latest default branch.
-2. Build the change you were given a piece at a time, and commit each piece once it works. Leave out anything unrelated. If it should be more than one PR, stop and suggest how to split it.
+2. Build the change a piece at a time, committing each piece once it works, and leave out anything unrelated. If it should be more than one PR, stop and suggest how to split it.
 3. Run the repo's own checks and the ones your principles and skills ask for. Then try each path once the way a real user would, including the ones that fail, starting with how any screen first loads. Leave longer test runs to the reviewer.
 4. Fix what doesn't work.
 5. Commit any fixes, push your branch and open the PR with `gh pr create`, following the PR format.

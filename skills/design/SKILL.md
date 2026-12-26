@@ -8,7 +8,7 @@ user-invocable: false
 
 Keep the UI clean and calm, with a clear visual hierarchy. Get the spacing, alignment and transitions right.
 
-If the project has its own design system, that comes first. For anything it doesn't cover, follow how a product the user has named does it, or choose the plainest version that works.
+If the project has its own design system, that comes first. For anything the project doesn't have yet, do it the way a product the user has named does, or choose the plainest version that works.
 
 ## Responsive layout
 
@@ -49,7 +49,7 @@ Every color, border, background, shadow and icon needs a job. If the screen work
 Leave these out unless the user asks for them:
 
 - glassmorphism, gradients and glows
-- pills and tinted chips, including tags, badges and buttons
+- pills and tinted chips, even for tags, badges and buttons
 - purple or indigo as the default accent color
 - nested cards, and cards with a colored accent border on one side
 - oversized border radii and heavy drop shadows

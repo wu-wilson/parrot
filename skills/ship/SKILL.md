@@ -75,7 +75,9 @@ For anything else, make the most sensible choice and keep going.
 
 ## Finish
 
-Once everything has merged, delete whatever this task left behind, including anything from an earlier run: its worktrees, local branches, test databases and temp files. Keep the test scripts, since the next task may reuse them, and leave anything you're not sure the task made.
+Once everything has merged, stop anything this task left running, like a server or a command that's still waiting.
+
+Delete whatever the task left behind, including anything from an earlier run: its worktrees, local branches, test databases and temp files. Keep the test scripts, since the next task may reuse them, and leave anything you're not sure the task made.
 
 Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own.
 
