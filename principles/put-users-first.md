@@ -6,4 +6,4 @@ Get the details right. Cover the loading, empty and error states, and give feedb
 
 Then go through your change as if you'd never seen it before. If any of it makes you stop and think, fix it before you open the PR.
 
-This is about doing what was asked well, not adding more to it. If doing it well is too much for one PR, split it up instead of shipping it half done.
+This is about doing what was asked well, not adding more to it.
