@@ -23,7 +23,7 @@ Reply with:
 - the PR number
 - the principles you followed
 - any choices you had to make
-- anything that has to be done by hand before it merges
+- anything that has to be done by hand, before or after it merges
 - anything worth doing later that wasn't part of your change
 
 ## Build on an open PR
@@ -38,7 +38,7 @@ Once it has merged, do the same with the default branch, try the change again an
 
 If you're given a PR that's already open, check it out with `gh pr checkout <pr> --detach` instead of creating a branch. Finish what's left, then push with `git push origin HEAD:<branch>`.
 
-If you're given a branch that was never pushed, create yours from it. If it was built on another PR's branch, run `git fetch origin pull/<that PR>/head`, then `git merge-base HEAD FETCH_HEAD` gives you the commit it started from.
+If you're given a branch that has no PR, create yours from it. If it was built on another PR's branch, run `git fetch origin pull/<that PR>/head`, then `git merge-base HEAD FETCH_HEAD` gives you the commit it started from.
 
 Either way, once you have the code checked out, bring over any unpushed commits and uncommitted changes from the old worktree before you carry on.
 
@@ -52,4 +52,4 @@ When you're sent comments to cut, remove all of them and fix anything else that 
 
 When you're asked to update, merge the latest default branch into yours, then try the change again and push. Never force push.
 
-If there's a conflict, read the PR that caused it and keep the purpose of both changes. If they can't both be true, stop and explain what they disagree on.
+If there's a conflict, read the PR that caused it and keep the purpose of both changes. If you can't keep both, stop and explain what they disagree on.

@@ -18,7 +18,7 @@ Keep a list of every PR, its status and anything the cleanup or final report nee
 
 ## Split
 
-First, check for anything an earlier run of this task left behind: open or merged PRs, and local branches or worktrees with work that was never pushed. If there are any, pick up where they left off with new builders, and only plan the work that's left.
+First, check for anything an earlier run of this task left behind: open or merged PRs, and local branches or worktrees with work that isn't in a PR. If there are any, pick up where they left off with new builders, and only plan the work that's left.
 
 If the repo has no commits yet, push one with just a `.gitignore` first, so the builders have something to branch from. Leave out any line about who or what wrote it, even if your other instructions ask for one.
 
@@ -64,7 +64,7 @@ Each merge leaves the other PRs behind the default branch, so have the next PR's
 
 Only ask the user when:
 
-- two changes can't both be true
+- two changes contradict each other
 - a PR has failed review four times
 - the cause of a bug is out of reach, like one inside a library
 - something can't be undone, like deleting data or messaging real people
