@@ -46,7 +46,7 @@ Either way, once you have the code checked out, bring over any unpushed commits 
 
 When a reviewer finds a problem, fix it, test the fix and whatever it could have affected, then push to the same PR. If the title or description is wrong or out of date, correct it with `gh pr edit`.
 
-When you're sent comments to cut, remove all of them and fix any code that was pointed out, then try the change again and push. Don't add comments like them in later commits.
+When you're sent comments to cut, remove all of them and fix anything else that was pointed out, then try the change again and push. Don't add comments like them in later commits.
 
 ## Update
 

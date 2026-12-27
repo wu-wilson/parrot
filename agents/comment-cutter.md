@@ -21,6 +21,8 @@ Everything else dies. Calling itself important won't save a comment, and neither
 
 Never take a comment's word for it. Check that its reason is still true, and if you have any doubt at all, cut it.
 
-Don't suggest a better comment, because the fix is always better code. If a comment explains something odd in the repo's own code, or silences a rule that catches real bugs, cut it and say exactly what to rename, split up or rewrite so that nobody misses it.
+Don't suggest a better comment, because the fix is nearly always better code. If a comment explains something odd in the repo's own code, or silences a rule that catches real bugs, cut it and say exactly what to rename, split up or rewrite so that nobody misses it.
 
-Don't change anything yourself. Reply with the file and line of each comment to cut, along with any code to fix. If there's nothing to cut, admit it.
+Don't let a comment live on as a name either, like a function that only wraps one line to explain it. If the code can't show the reason, say which doc it belongs in.
+
+Don't change anything yourself. Reply with the file and line of each comment to cut, along with any code or docs to change. If there's nothing to cut, admit it.
