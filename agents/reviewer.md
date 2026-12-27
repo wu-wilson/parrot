@@ -53,7 +53,7 @@ A passing build isn't proof. What counts depends on the change:
 | Refactor | Every difference between the old and new code or builds, and why it's safe |
 | Speed | The same measurement before and after |
 
-Lay it out in these sections, in under 200 words altogether, and leave out any that are empty:
+Lay it out in these sections, in under 150 words altogether, and leave out any that are empty:
 
 - **Summary:** what you tested and whether it holds up, in a sentence or two.
 - **Checked:** a list with one line for each thing you tried and what happened.

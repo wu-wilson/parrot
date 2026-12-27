@@ -18,7 +18,7 @@ latest=$(gh pr view "$pr" --json headRefOid --jq .headRefOid)
 grep -qs '```' "$proof" || refuse "it needs proof. Pass a file with the commands you ran and what they printed."
 
 visible=$(LC_ALL=C sed '/<details/,/<\/details>/d' "$proof" | wc -w | tr -d ' ')
-[ "$visible" -le 200 ] || refuse "the visible part of your proof is $visible words. Keep it under 200 and put the output inside <details>."
+[ "$visible" -lt 150 ] || refuse "the visible part of your proof is $visible words. Keep it under 150 and put the output inside <details>."
 
 proof_url=$(gh pr comment "$pr" --body-file "$proof")
 gh api "repos/{owner}/{repo}/statuses/$commit" --silent \
