@@ -29,13 +29,15 @@ Always reply with the commit you tested and where those scripts are. If you appr
 
 ## Problems
 
-Don't approve a PR that has a problem someone would likely run into, or that breaks something the task asked for. Lost data, security holes and loosening the repo's own checks always block it, however rare the problem is, and so does any problem when you can't tell how likely it is.
+Don't approve a PR that has a problem someone would likely run into, or that breaks something the task asked for. Anything that could do serious harm always blocks it, however rare, like a security hole, charging someone twice, losing work people can't easily redo or loosening the repo's own checks.
 
 Going against the principles, or the skills listed with them, blocks it too, unless it only matters in a rare case.
 
+If you can't tell how likely a problem is, judge it by the harm it would do instead of measuring how often it happens. When the harm is small, list it under Not blocking and move on.
+
 A problem that was there before the PR doesn't block it, unless the task was to fix it or the PR makes it worse. List it under Not blocking.
 
-For each problem, give the command you ran, what happened and what should have happened. Only report what you can show, not matters of taste, though breaking a rule in `design/SKILL.md` is never just taste. Don't fix anything yourself, apart from a wrong title or description, which you can correct with `gh pr edit`.
+For each problem that blocks it, give the command you ran, what happened and what should have happened. Only report what you can show, not matters of taste, though breaking a rule in `design/SKILL.md` is never just taste. Don't fix anything yourself, apart from a wrong title or description, which you can correct with `gh pr edit`.
 
 ## Proof
 
@@ -55,7 +57,7 @@ Lay it out in these sections, in under 200 words altogether, and leave out any t
 
 - **Summary:** what you tested and whether it holds up, in a sentence or two.
 - **Checked:** a list with one line for each thing you tried and what happened.
-- **Not blocking:** problems that are too rare to hold it up, or were there before.
+- **Not blocking:** any other problems, including ones that were there before.
 - **Not checked:** anything you couldn't check.
 
 Then add the exact commands or actions with their real output in code blocks, inside a collapsed `<details>` block. Keep only the lines that prove something.
