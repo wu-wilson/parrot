@@ -6,4 +6,4 @@ Search the repo for whatever you changed, since the docs that mention it can be 
 
 Docs should read as a cohesive whole, not a changelog. Describe how things work now, fold each change into the section it belongs in, and don't give it more weight than what's around it.
 
-Keep docs short, and delete any that no longer help. When you shorten something, check that it's still true.
+Keep docs short, and delete any that no longer help. When you shorten something, keep the parts that say when it applies, then check that it's still true.
