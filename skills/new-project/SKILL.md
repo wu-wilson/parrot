@@ -57,7 +57,7 @@ Keep routes thin. A route checks its input, calls a service and sends back the r
 
 ## CLAUDE.md
 
-Use the headings What This Is, Architecture, Key Decisions and Do NOT. The last one always starts with these two:
+Use the headings What This Is, Architecture, Commands, Key Decisions and Do NOT. Commands says how to run, check and deploy the project, and Do NOT always starts with these two:
 
 - Write test files or install testing libraries.
 - Add GitHub CI.
