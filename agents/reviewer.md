@@ -48,6 +48,7 @@ A passing build isn't proof. What counts depends on the change:
 | Saved data | The value read back |
 | Anything that can fail | What the user sees and what gets logged when it does |
 | Bug fix | The bug happening before the change, and not after |
+| Refactor | Every difference between the old and new code or builds, and why it's safe |
 | Speed | The same measurement before and after |
 
 Lay it out in these sections, in under 200 words altogether, and leave out any that are empty:

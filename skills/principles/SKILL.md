@@ -20,7 +20,7 @@ Each principle matters at a certain point in the work. When you reach that point
 | Writing something that can be retried, rerun or stopped halfway | `keep-it-idempotent.md` |
 | Changing or deleting stored data, testing with a database, or contacting real people | `easy-to-undo.md` |
 | Using a secret or personal data, or committing or posting anything | `keep-secrets-out.md` |
-| Changing something that docs, docstrings or comments describe | `keep-docs-true.md` |
+| Writing docs, or changing something that docs, docstrings or comments describe | `keep-docs-true.md` |
 | Fixing a bug, or reviewing a fix | `fix-root-causes.md` |
 | Trying a third fix for the same problem | `question-the-assumption.md` |
 
