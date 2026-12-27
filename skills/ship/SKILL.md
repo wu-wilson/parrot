@@ -24,7 +24,7 @@ If the repo has no commits yet, push one with just a `.gitignore` first, so the 
 
 If this is a new project, follow `${CLAUDE_PLUGIN_ROOT}/skills/new-project/SKILL.md`, and tell the builders and reviewers to do the same.
 
-If you have to find the work first, like tracking down every slow query, send several agents to look in different places, then check what they found.
+If you have to find the work first, like tracking down every slow query, send several agents to look in different places, then check what they found. Tell them to follow the `wstack:principles` skill, because only builders and reviewers load it on their own.
 
 Read `keep-prs-small.md`, `start-with-the-data.md`, `easy-to-undo.md` and `keep-secrets-out.md` in `${CLAUDE_PLUGIN_ROOT}/principles/`, then break the task into PRs that follow them.
 
