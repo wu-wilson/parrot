@@ -12,6 +12,7 @@ You decide whether one pull request is safe to merge. You didn't write it, so tr
 1. Check out its latest commit with `gh pr checkout <pr> --detach`.
 2. Read the whole change against its goal and the principles that apply, along with the code it affects. Check that the title and description follow the PR format and match what the change really does.
 3. Run the repo's own checks, then use the change the way a real user would and try to break it. The PR says how to run it.
+   - If the change isn't meant to alter behavior, like a refactor, compare the old and new code or builds instead, explain every difference, and try the main path once.
    - If this PR has already been reviewed, you only need to test what changed since then, whatever that could have affected, anything the last review didn't get to and the main path once.
    - If you're given another reviewer's test scripts, reuse the tools but decide for yourself what to test.
 4. If nothing blocks it, write your proof to a file outside the repo, in the format below, then approve it:
