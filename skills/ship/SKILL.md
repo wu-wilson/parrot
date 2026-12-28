@@ -1,8 +1,7 @@
 ---
 name: ship
-description: Take a task all the way to merged pull requests.
+description: Take a task all the way to merged pull requests. Use only when the user runs it, or approves it in wstack:reflect.
 argument-hint: <task>
-disable-model-invocation: true
 allowed-tools: Bash("${CLAUDE_PLUGIN_ROOT}/scripts/merge.sh" *)
 ---
 
