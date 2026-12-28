@@ -12,7 +12,7 @@ Whatever the look, keep a clear visual hierarchy and get the spacing, alignment 
 
 ## Responsive layout
 
-Check every screen you change at all three viewports, in both Chromium and WebKit, the engine Safari uses.
+Check every screen you change at all three sizes in Chromium. Then check it at desktop size in Firefox, and at mobile and desktop size in WebKit, the engine Safari uses.
 
 - **Mobile (390px):** no horizontal overflow, touch targets of at least 44px, and nothing that depends on hover.
 - **Desktop (1440px):** a layout that uses the extra width, not a stretched mobile one.
@@ -38,7 +38,8 @@ When something opens, closes, moves or disappears, check each of these:
 
 - **Focus:** it lands somewhere sensible and never gets lost.
 - **Escape:** it only closes what's on top, and never loses what was typed somewhere else.
-- **Double taps:** a normal double tap can't hit whatever just appeared under the finger.
+- **Double clicks and double taps:** at a normal speed, the second one can't hit something that just appeared or moved under it.
+- **Held keys:** holding Enter or Space only repeats where it's meant to, like zooming, and never presses what focus moves to.
 - **Short screens:** everything can still be reached at 390 by 400px, and after the phone is rotated.
 - **Scrolling:** the page stays where the user left it.
 
