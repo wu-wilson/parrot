@@ -4,6 +4,8 @@ unset AI_AGENT CLAUDECODE
 
 pr=$1
 proof=${2:-}
+[[ $proof == /* ]] || proof=$PWD/$proof
+cd "${3:-.}"
 
 refuse() {
   echo "PR $pr wasn't approved: $1"
