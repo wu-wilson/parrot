@@ -64,7 +64,7 @@ Merge approved PRs one at a time:
 "${CLAUDE_PLUGIN_ROOT}/scripts/merge.sh" <pr> [folder]
 ```
 
-For another repo, add its path instead of using `cd`, because the script's permission rule doesn't cover `cd`.
+For another repo, add its path instead of using `cd`.
 
 Each merge leaves the other PRs behind the default branch, so have the next PR's builder update it before the review. The rest can wait.
 
