@@ -23,8 +23,10 @@ runs() {
 merges='gh +(-R +[^ ]+ +)?pr +merge|/pulls/[^/ ]+/merge|mergePullRequest'
 approves='approve\.sh"? +["$0-9]|repos/[^ ]+/statuses/'
 pushes='git +(-[cC] +[^ ]+ +|-[^ ]+ +)*push'
-rest=$'[^;&|\n]*'
+rest=$'(\\\\\n|[^;&|\n])*'
 protected='(master|main)'
+moves="^ *(cd|git +-C) +[\"']?([^ \"';&|]+)[\"']? *(&&.*|push$rest)\$"
+elsewhere='[^a-z0-9](cd|pushd)[^a-z0-9]|git +(-|checkout|switch)|[^&>]&[^&>]'
 
 if runs "$merges"; then
   block "PRs are only merged with wstack's merge.sh."
@@ -34,8 +36,16 @@ if runs "$approves" && [ "$agent" != wstack:reviewer ]; then
   block "Only a wstack:reviewer can approve a PR."
 fi
 
-if runs "$pushes$rest[ :+/\"']$protected(\$|[[:space:];&|)\"'])" ||
-  { runs "$pushes" && [[ $(git -C "$cwd" branch --show-current) =~ ^$protected$ ]]; }; then
+runs "$pushes" || exit 0
+
+folder=.
+if runs "$moves"; then
+  folder=${BASH_REMATCH[2]}
+  [[ ${BASH_REMATCH[3]} =~ $elsewhere ]] && folder=.
+fi
+branch=$(git -C "$cwd" -C "$folder" branch --show-current 2>/dev/null || git -C "$cwd" branch --show-current)
+
+if runs "$pushes$rest([ :+/\"']$protected|--all|--mirror)(\$|[[:space:];&|)>\"'])" || [[ $branch =~ ^$protected$ ]]; then
   [[ $agent == wstack:* ]] && block "Push to your own branch and open a PR instead."
   jq -n '{hookSpecificOutput: {
     hookEventName: "PreToolUse",
