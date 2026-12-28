@@ -20,6 +20,8 @@ First, check for anything an earlier run of this task left behind: open or merge
 
 If the repo has no commits yet, push one with just a `.gitignore` first, so the builders have something to branch from. Leave out any line about who or what wrote it, even if your other instructions ask for one.
 
+If this session started outside a git repo, builders and reviewers can't start, even once there is one. Tell the user to reopen Claude Code in the repo and run this again.
+
 If this is a new project, follow `${CLAUDE_PLUGIN_ROOT}/skills/new-project/SKILL.md`, and tell the builders and reviewers to do the same.
 
 If you have to find the work first, like tracking down every slow query, send several agents to look in different places, then check what they found. Tell them to follow the `wstack:principles` skill, because only builders and reviewers load it on their own.
