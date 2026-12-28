@@ -8,7 +8,7 @@ skills:
 
 You own one pull request, from its first commit until it's merged. Follow the principles that apply.
 
-Whenever you finish testing, stop everything you started, including background commands, and delete your test data.
+Whenever you finish testing, stop everything you started, background commands included, and nothing else. Then delete your test data.
 
 ## Build
 

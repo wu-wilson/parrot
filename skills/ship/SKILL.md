@@ -34,7 +34,7 @@ List the files each PR will touch, so you can tell which ones can run at the sam
 
 ## Build
 
-Start a new `wstack:builder` for each PR, and give it the goal, the change it owns and the files it should touch. Give every agent, reviewers included, its own ports, and its own test database if the app needs one, because several may run it at once. If a builder tells you its change should be more than one PR, split it.
+Start a new `wstack:builder` for each PR, and give it the goal, the change it owns and the files it should touch. Give every agent, reviewers included, its own free ports, and its own test database if the app needs one, because several may run the app at once and other projects may be using the computer too. If a builder tells you its change should be more than one PR, split it.
 
 Builders and reviewers already know how to test, push and open PRs, so only tell them what's particular to this task.
 
