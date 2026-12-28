@@ -47,7 +47,7 @@ If a PR has to wait for another, start its builder as soon as that one is open, 
 
 Once a PR that changes code is open, start a `wstack:comment-cutter` with its number and send what it finds to the PR's builder. You only need to do this once per PR.
 
-Once any cuts are pushed and the PR is next to merge, start a new `wstack:reviewer` with the PR's number and goal. Tell it which choices the user made, so it knows to question the rest.
+Once any cuts are pushed and the PR is next to merge, start a new `wstack:reviewer` with the PR's number and its goal, including anything it leaves to another PR. Tell the reviewer which choices the user made, so it knows to question the rest.
 
 If it finds a problem that blocks the PR, send that to the same builder, then have a new reviewer check the fix. Tell it which commit the last review tested, what it found and what it already covered.
 
