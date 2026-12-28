@@ -21,7 +21,7 @@ runs() {
 repo='(-(R|-repo)[ =]+[^ ]+ +)?'
 merges="gh +${repo}pr +${repo}merge|/pulls/[^/ ]+/merge|mergePullRequest"
 approves="approve\.sh[\"']? +[\"\$0-9]|repos/[^ ]+/statuses/"
-word="(\"[^\"]*\"|'[^']*'|\\\\.|[^ \"'\\;&|])+"
+word="(\"(\\\\.|[^\"\\])*\"|'[^']*'|\\\\.|[^[:space:]\"'\\;&|])+"
 pushes="git +(-[cC] +$word +|-[^ ]+ +)*push"
 rest=$'(\\\\\n|[^;&|\n])*'
 protected='(master|main)'
@@ -43,8 +43,8 @@ runs "$pushes" || exit 0
 
 folder=.
 if runs "$moves"; then
-  folder=${BASH_REMATCH[2]//[\"\'\\]/}
-  [[ ${BASH_REMATCH[4]} =~ $elsewhere ]] && folder=.
+  folder=$(tr -d "\"'\\\\" <<<"${BASH_REMATCH[2]}")
+  [[ ${BASH_REMATCH[5]} =~ $elsewhere ]] && folder=.
 fi
 branch=$(git -C "$cwd" -C "$folder" branch --show-current 2>/dev/null || git -C "$cwd" branch --show-current)
 
