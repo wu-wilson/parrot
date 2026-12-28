@@ -10,7 +10,7 @@ block() {
   exit 2
 }
 
-cwd=$(field .cwd) || block "wstack needs jq to check this command."
+cwd=$(field .cwd) || block "wstack can't check commands without jq. Ask the user to install it."
 command=$(field .tool_input.command)
 agent=$(field .agent_type)
 
@@ -52,6 +52,6 @@ if runs "$pushes$rest([ :+/\"']$protected|--all|--mirror)(\$|[[:space:];&|)>\"']
   jq -n '{hookSpecificOutput: {
     hookEventName: "PreToolUse",
     permissionDecision: "ask",
-    permissionDecisionReason: "This pushes straight to the default branch without a PR."
+    permissionDecisionReason: "This may push straight to the default branch without a PR."
   }}'
 fi
