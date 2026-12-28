@@ -34,7 +34,7 @@ List the files each PR will touch, so you can tell which ones can run at the sam
 
 ## Build
 
-Start a new `wstack:builder` for each PR, and give it the goal, the change it owns and the files it should touch. Give every agent, reviewers included, its own free ports, and its own test database if the app needs one, because several may run the app at once and other projects may be using the computer too. If a builder tells you its change should be more than one PR, split it.
+Start a new `wstack:builder` for each PR, and give it the goal, the change it owns and the files you expect it to touch. Give every agent, reviewers included, its own free ports, and its own test database if the app needs one, because several may run the app at once and other projects may be using the computer too. If a builder tells you its change should be more than one PR, split it.
 
 Builders and reviewers already know how to test, push and open PRs, so only tell them what's particular to this task.
 
@@ -85,4 +85,4 @@ Delete whatever the task left behind, including anything from an earlier run: it
 
 Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own.
 
-End with a report that links to each merged PR and covers how it was tested, what couldn't be checked, the choices you made along the way, the problems that didn't block a merge and anything left to do.
+End with a report that links to each merged PR and covers how it was tested, where the test scripts are, what couldn't be checked, the choices you made along the way, the problems that didn't block a merge and anything left to do.
