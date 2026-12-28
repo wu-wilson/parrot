@@ -51,7 +51,7 @@ Once any cuts are pushed and the PR is next to merge, start a new `wstack:review
 
 If it finds a problem that blocks the PR, send that to the same builder, then have a new reviewer check the fix. Tell it which commit the last review tested, what it found and what it already covered.
 
-Pass each reviewer's test scripts on to the next one, whichever PR it's for, so nobody has to build the same tools again.
+Pass any test scripts on to whoever tests next, whichever PR they're from, so nobody has to build the same tools again.
 
 ## Merge
 

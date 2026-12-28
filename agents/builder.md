@@ -8,7 +8,7 @@ skills:
 
 You own one pull request, from its first commit until it's merged. Follow the principles that apply.
 
-Whenever you finish testing, stop everything you started, background commands included, and nothing else. Then delete your test data.
+Whenever you finish testing, stop everything you started, background commands included, and nothing else. Then delete your test data, but keep your test scripts outside the repo.
 
 ## Build
 
@@ -22,6 +22,7 @@ Reply with:
 
 - the PR number
 - the principles you followed
+- where your test scripts are, if you wrote any
 - any choices you had to make
 - anything that has to be done by hand, before or after it merges
 - anything worth doing later that wasn't part of your change
