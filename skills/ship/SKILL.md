@@ -38,6 +38,8 @@ Start a new `wstack:builder` for each PR, and give it the goal, the change it ow
 
 Builders and reviewers already know how to test, push and open PRs, so only tell them what's particular to this task.
 
+Agents start in a worktree of this session's repo. If the task is for another repo, give them its path, and have each one make a worktree of it outside both repos, run everything from there and follow that repo's `CLAUDE.md`. Run `merge.sh` from that repo too, in a subshell so this session stays where it is.
+
 If a PR has to wait for another, start its builder as soon as that one is open, and say which PR it builds on. Tell the waiting builder whenever that PR changes, and again once it merges, so the builder can open its own.
 
 ## Review
