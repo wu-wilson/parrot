@@ -17,6 +17,8 @@ Follow the `wstack:principles` skill for what you suggest and the `wstack:humani
 
 Don't change anything yourself. Use AskUserQuestion to ask which ones to ship, if any, then run `wstack:ship` with the exact wording of the ones the user picks.
 
-The user may never see text that comes before a pop-up, so put what they said, the exact wording and the file in each option, without line breaks. If they asked something too, start the question with your answer.
+Keep the pop-up short enough to read at a glance on a phone, with a few words for each label and one short sentence for each description on what you'd do differently. If they asked something too, start the question with the answer in one short sentence.
+
+Save the rest for the last message of your turn, because the user may never see text that comes before a pop-up or a tool call. Answer what they asked in full, and show what they said, the exact wording and the file for each suggestion they picked, so they can change it. If they picked something, send it once ship's first agents are working.
 
 Changes to wstack go in one PR, made from the user's own clone, since the installed copy gets replaced with every update. If you don't know where the clone is, ask. Changes to this project's `CLAUDE.md` get their own PR here.
