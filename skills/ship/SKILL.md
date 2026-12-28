@@ -38,7 +38,7 @@ Give every agent, reviewers included, its own free ports, and its own test datab
 
 Builders and reviewers already know how to test, push and open PRs, so only tell them what's particular to this task.
 
-Agents start in a worktree of this session's repo. If the task is for another repo, give them its path, and have each one make a worktree of it outside both repos, run everything from there and follow that repo's `CLAUDE.md`. Run `merge.sh` with that repo's path after the PR number instead of using `cd`, because permission rules only cover commands that start with the script.
+Agents start in a worktree of this session's repo. If the task is for another repo, give them its path, and have each one make a worktree of it outside both repos, run everything from there and follow that repo's `CLAUDE.md`.
 
 If a PR has to wait for another, start its builder as soon as that one is open, and say which PR it builds on. Tell the waiting builder whenever that PR changes, and again once it merges, so the builder can open its own.
 
@@ -50,6 +50,8 @@ Once any cuts are pushed and the PR is next to merge, start a new `wstack:review
 
 If it finds a problem that blocks the PR, send that to the same builder, then have a new reviewer check the fix. Tell it which commit the last review tested, what it found and what it already covered.
 
+If auto mode blocks the approval, ask the user to allow `approve.sh` for that PR only. Once they agree, add a permission rule for it to `.claude/settings.local.json` in this session's repo with Edit or Write, have the same reviewer approve again, and delete the rule after the merge. Don't keep retrying without it, start another reviewer or suggest merging without the approval.
+
 Pass any test scripts on to whoever tests next, whichever PR they're from, so nobody has to build the same tools again.
 
 ## Merge
@@ -57,8 +59,10 @@ Pass any test scripts on to whoever tests next, whichever PR they're from, so no
 Merge approved PRs one at a time:
 
 ```bash
-"${CLAUDE_PLUGIN_ROOT}/scripts/merge.sh" <pr>
+"${CLAUDE_PLUGIN_ROOT}/scripts/merge.sh" <pr> [folder]
 ```
+
+If the PR is for another repo, add that repo's path instead of using `cd`, because permission rules only cover commands that start with the script.
 
 Each merge leaves the other PRs behind the default branch, so have the next PR's builder update it before the review. The rest can wait until their turn.
 
@@ -76,13 +80,11 @@ Only ask the user when:
 - a live app needs a change by hand before a PR can merge, like applying `schema.sql` or `railway.ts`
 - auto mode blocks a reviewer from approving a PR that passed
 
+For anything else, make the most sensible choice and keep going.
+
 Ask in a normal message, not with AskUserQuestion, so the other PRs keep moving while you wait. Then pass the answer on to every builder and reviewer it affects.
 
-If an approval gets blocked, ask to allow `approve.sh` for that PR only. Once the user agrees, add the rule to `.claude/settings.local.json` in this session's repo with Edit or Write, have the same reviewer approve again, and delete the rule after the merge. Don't keep retrying without it, start another reviewer or suggest merging without the approval.
-
 The user may be on their phone, so ask for something they can answer or do from there. If it has to be done on their computer, say so and why.
-
-For anything else, make the most sensible choice and keep going.
 
 ## Finish
 
