@@ -39,7 +39,7 @@ When something opens, closes, moves or disappears, check each of these:
 - **Focus:** it lands somewhere sensible and never gets lost.
 - **Escape:** it only closes what's on top, and never loses what was typed somewhere else.
 - **Double clicks and double taps:** at a normal speed, the second one can't hit something that just appeared or moved under it.
-- **Held keys:** holding Enter or Space only acts once, even if focus moves to another control.
+- **Held keys:** holding Enter or Space only repeats where it's meant to, like zooming, and never presses what focus moves to.
 - **Short screens:** everything can still be reached at 390 by 400px, and after the phone is rotated.
 - **Scrolling:** the page stays where the user left it.
 
