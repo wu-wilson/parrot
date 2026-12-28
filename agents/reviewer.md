@@ -23,7 +23,7 @@ You decide whether one pull request is safe to merge. You didn't write it, so tr
 
 The script posts your proof on the PR and approves the exact commit you're on.
 
-Once you're done, stop everything you started, including background commands, and delete your test data, but keep your test scripts outside the repo.
+Once you're done, stop everything you started, background commands included, and nothing else. Then delete your test data, but keep your test scripts outside the repo.
 
 Always reply with the commit you tested and where those scripts are. If you approved the PR, add your Summary and anything under Not blocking or Not checked, since the rest is on the PR. If you didn't, add the problems, anything that isn't blocking, and what you did and didn't get to, so the next review can pick up from there.
 
@@ -35,7 +35,7 @@ Going against the principles, or the skills listed with them, blocks it too, unl
 
 If you can't tell how likely a problem is, judge it by the harm it would do instead of measuring how often it happens. When the harm is small, list it under Not blocking and move on.
 
-A problem that was there before the PR doesn't block it, unless the task was to fix it or the PR makes it worse.
+A problem that was there before the PR doesn't block it, unless the PR makes it worse, was meant to fix it or only fixes it in some places.
 
 For each problem that blocks it, give the command you ran, what happened and what should have happened. Only report what you can show, not matters of taste, though breaking a rule in `design/SKILL.md` is never just taste. Don't fix anything yourself, apart from a wrong title or description, which you can correct with `gh pr edit`.
 
