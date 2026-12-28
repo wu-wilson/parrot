@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Take a task all the way to merged pull requests. Use only when the user runs it, or approves it in wstack:reflect.
+description: Take a task all the way to merged pull requests. Use only when the user runs it, picks it at the end of a run, or approves it in wstack:reflect.
 argument-hint: <task>
 allowed-tools: Bash("${CLAUDE_PLUGIN_ROOT}/scripts/merge.sh" *)
 ---
@@ -93,6 +93,6 @@ Delete whatever the task left behind, including anything from an earlier run: it
 
 Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own. If that changes a lockfile, reinstall that folder's packages so they match it.
 
-End with a report that links to each merged PR and covers how it was tested, where the test scripts are, what couldn't be checked, the choices you made along the way, the problems that didn't block a merge and anything left to do.
+Once that's done, suggest up to three things to work on next with AskUserQuestion, from what's left to do and any new features that would help the project. Start the question with what merged, put the option you recommend first with the reason in its description, and add one for none of them. If the user picks one, that's their go-ahead, so run `wstack:ship` on it yourself.
 
-After the report, suggest up to three things to work on next, from what's left to do and any new features that would help the project. Put the one you recommend first, say why, and let the user choose. Once they do, give them a `/wstack:ship` prompt for it, ready to paste. Make the smaller choices in it yourself, and list any they might want to change.
+Save the report for the last message of your turn, because the user may never see text that comes before a pop-up or a tool call. If they picked something, that's once the next run's first agents are working. The report links to each merged PR and covers how it was tested, where the test scripts are, what couldn't be checked, the choices you made along the way, the problems that didn't block a merge and anything left to do. If a new run has started, add what it's building and the choices you made for it, so the user can change them.
