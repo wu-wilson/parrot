@@ -14,8 +14,6 @@ cwd=$(field .cwd) || block "wstack can't check commands without jq. Ask the user
 command=$(field .tool_input.command)
 agent=$(field .agent_type)
 
-[[ $agent == wstack:* ]] || grep -Eqs '": ?"(<command-(message|name)>/?|Launching skill: )wstack:ship[<"]' "$(field .transcript_path)" || exit 0
-
 runs() {
   [[ $command =~ $1 ]]
 }
@@ -29,6 +27,9 @@ rest=$'(\\\\\n|[^;&|\n])*'
 protected='(master|main)'
 moves="^ *(cd|git +-C) +($word) *(&&.*|push$rest)\$"
 elsewhere='[^a-z0-9](cd|pushd)[^a-z0-9]|git +(-|checkout|switch)|[^&>]&[^&>]'
+
+runs "$merges|$approves|$pushes" || exit 0
+[[ $agent == wstack:* ]] || grep -Eqs '": ?"(<command-(message|name)>/?|Launching skill: )wstack:ship[<"]' "$(field .transcript_path)" || exit 0
 
 if runs "$merges"; then
   block "PRs are only merged with wstack's merge.sh."
