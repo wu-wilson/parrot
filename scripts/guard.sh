@@ -22,10 +22,11 @@ runs() {
 
 merges='gh +(-R +[^ ]+ +)?pr +merge|/pulls/[^/ ]+/merge|mergePullRequest'
 approves='approve\.sh"? +["$0-9]|repos/[^ ]+/statuses/'
-pushes='git +(-[cC] +[^ ]+ +|-[^ ]+ +)*push'
+word="(\"[^\"]*\"|'[^']*'|\\\\.|[^ \"'\\;&|])+"
+pushes="git +(-[cC] +$word +|-[^ ]+ +)*push"
 rest=$'(\\\\\n|[^;&|\n])*'
 protected='(master|main)'
-moves="^ *(cd|git +-C) +[\"']?([^ \"';&|]+)[\"']? *(&&.*|push$rest)\$"
+moves="^ *(cd|git +-C) +($word) *(&&.*|push$rest)\$"
 elsewhere='[^a-z0-9](cd|pushd)[^a-z0-9]|git +(-|checkout|switch)|[^&>]&[^&>]'
 
 if runs "$merges"; then
@@ -40,8 +41,8 @@ runs "$pushes" || exit 0
 
 folder=.
 if runs "$moves"; then
-  folder=${BASH_REMATCH[2]}
-  [[ ${BASH_REMATCH[3]} =~ $elsewhere ]] && folder=.
+  folder=${BASH_REMATCH[2]//[\"\'\\]/}
+  [[ ${BASH_REMATCH[4]} =~ $elsewhere ]] && folder=.
 fi
 branch=$(git -C "$cwd" -C "$folder" branch --show-current 2>/dev/null || git -C "$cwd" branch --show-current)
 
