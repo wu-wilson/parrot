@@ -75,8 +75,13 @@ Only ask the user when:
 - something can't be undone, like deleting data or messaging real people
 - a secret got out, or the work needs one that only they have
 - a live app needs a change by hand before a PR can merge, like applying `schema.sql` or `railway.ts`
+- auto mode blocks a reviewer from approving a PR that passed
 
 Ask in a normal message, not with AskUserQuestion, so the other PRs keep moving while you wait. Then pass the answer on to every builder and reviewer it affects.
+
+If an approval gets blocked, ask to allow `approve.sh` for that PR only. Once the user agrees, add the rule to the repo's `.claude/settings.local.json`, have the same reviewer approve again, and delete the rule after the merge. Don't keep retrying without it, start another reviewer or suggest merging without the approval.
+
+The user may be on their phone, so ask for something they can answer or do from there. If it has to be done on their computer, say so and why.
 
 For anything else, make the most sensible choice and keep going.
 
@@ -86,6 +91,6 @@ Once everything has merged, stop anything this task left running, like a server 
 
 Delete whatever the task left behind, including anything from an earlier run: its worktrees, local branches, test databases and temp files. Keep the test scripts, since the next task may reuse them, and leave anything you're not sure the task made.
 
-Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own.
+Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own. If that changes a lockfile, reinstall that folder's packages so they match it.
 
 End with a report that links to each merged PR and covers how it was tested, where the test scripts are, what couldn't be checked, the choices you made along the way, the problems that didn't block a merge and anything left to do.
