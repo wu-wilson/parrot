@@ -8,7 +8,7 @@ user-invocable: false
 
 Follow the look the user asks for, even if that means mirroring another product. If they haven't asked for one, match what the project already has.
 
-Whatever the look, keep a clear visual hierarchy and get the spacing, alignment and transitions right.
+Whatever the look, get the spacing, alignment and transitions right.
 
 ## Responsive layout
 

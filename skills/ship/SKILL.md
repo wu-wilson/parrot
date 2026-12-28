@@ -33,7 +33,9 @@ List the files each PR will touch, so you can tell which ones can run at the sam
 
 ## Build
 
-Start a new `wstack:builder` for each PR, and give it the goal, the change it owns and the files you expect it to touch. Give every agent, reviewers included, its own free ports, and its own test database if the app needs one, because several may run the app at once and other projects may be using the computer too. If a builder tells you its change should be more than one PR, split it.
+Start a new `wstack:builder` for each PR, and give it the goal, the change it owns, the files you expect it to touch and any choices the user made. If a builder tells you its change should be more than one PR, split it.
+
+Give every agent, reviewers included, its own free ports, and its own test database if the app needs one, because several may run the app at once and other projects may be using the computer too.
 
 Builders and reviewers already know how to test, push and open PRs, so only tell them what's particular to this task.
 
@@ -43,13 +45,13 @@ If a PR has to wait for another, start its builder as soon as that one is open, 
 
 ## Review
 
-Once a PR is open, start a `wstack:comment-cutter` with its number and send what it finds to the PR's builder. You only need to do this once per PR.
+Once a PR that changes code is open, start a `wstack:comment-cutter` with its number and send what it finds to the PR's builder. You only need to do this once per PR.
 
-Once any cuts are pushed and the PR is next to merge, start a new `wstack:reviewer` with the PR's number and goal. Tell it which choices the user made, so it knows to question the rest.
+Once any cuts are pushed and the PR is next to merge, start a new `wstack:reviewer` with the PR's number and its goal, including anything it leaves to another PR. Tell the reviewer which choices the user made, so it knows to question the rest.
 
 If it finds a problem that blocks the PR, send that to the same builder, then have a new reviewer check the fix. Tell it which commit the last review tested, what it found and what it already covered.
 
-Pass each reviewer's test scripts on to the next one, whichever PR it's for, so nobody has to build the same tools again.
+Pass any test scripts on to whoever tests next, whichever PR they're from, so nobody has to build the same tools again.
 
 ## Merge
 

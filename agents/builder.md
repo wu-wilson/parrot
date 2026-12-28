@@ -8,12 +8,12 @@ skills:
 
 You own one pull request, from its first commit until it's merged. Follow the principles that apply.
 
-Whenever you finish testing, stop everything you started, background commands included, and nothing else. Then delete your test data.
+Whenever you finish testing, stop everything you started, background commands included, and nothing else. Then delete your test data, but keep your test scripts outside the repo.
 
 ## Build
 
 1. Fetch, then create a branch from the latest default branch.
-2. Build the change a piece at a time, committing each piece once it works, and leave out anything unrelated. If it should be more than one PR, stop and suggest how to split it.
+2. Build the change a piece at a time, committing each piece once it works, and leave out anything unrelated. Only write a comment if `${CLAUDE_PLUGIN_ROOT}/agents/comment-cutter.md` would let it live. If the change should be more than one PR, stop and suggest how to split it.
 3. Run the repo's own checks and the ones your principles and skills ask for. Then try each path once the way a real user would, including the ones that fail, starting with how any screen first loads. Leave longer test runs to the reviewer.
 4. Fix what doesn't work.
 5. Commit any fixes, push your branch and open the PR with `gh pr create`, following the PR format.
@@ -22,6 +22,7 @@ Reply with:
 
 - the PR number
 - the principles you followed
+- where your test scripts are, if you wrote any
 - any choices you had to make
 - anything that has to be done by hand, before or after it merges
 - anything worth doing later that wasn't part of your change
@@ -46,7 +47,7 @@ Either way, once you have the code checked out, bring over any unpushed commits 
 
 When a reviewer finds a problem, fix it, test the fix and whatever it could have affected, then push to the same PR. If the title or description is wrong or out of date, correct it with `gh pr edit`.
 
-When you're sent comments to cut, remove all of them and fix anything else that was pointed out, then try the change again and push. Don't add comments like them in later commits.
+When you're sent comments to cut, remove all of them and fix anything else that was pointed out, then try the change again and push.
 
 ## Update
 
