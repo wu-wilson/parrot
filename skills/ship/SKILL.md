@@ -92,7 +92,7 @@ The user may be on their phone, so ask for something they can answer or do from 
 
 Once everything has merged, stop anything this task left running, like a server or a command that's still waiting.
 
-Delete whatever the task left behind, including anything from an earlier run: its worktrees, local branches, test databases and temp files. Keep the test scripts, since the next task may reuse them, and leave anything you're not sure the task made.
+Delete whatever the task left behind, including anything from an earlier run: its worktrees, local branches, test databases and temp files. Run each delete as its own command with exact paths. Keep the test scripts, since the next task may reuse them, and leave anything you're not sure the task made.
 
 Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own. If that changes a lockfile, reinstall that folder's packages so they match it.
 
