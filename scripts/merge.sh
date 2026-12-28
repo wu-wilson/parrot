@@ -6,7 +6,7 @@ pr=$1
 cd "${2:-.}"
 
 refuse() {
-  echo "PR $pr wasn't merged: $1"
+  echo "PR $pr in $repo wasn't merged: $1"
   exit 1
 }
 
@@ -15,10 +15,12 @@ pr_field() {
 }
 
 lock="$(git rev-parse --path-format=absolute --git-common-dir)/wstack-merging"
+names=$(gh repo view --json nameWithOwner,defaultBranchRef --jq '.nameWithOwner + " " + .defaultBranchRef.name')
+read -r repo default <<<"$names"
+
 mkdir "$lock" 2>/dev/null || refuse "another merge is running. If that's wrong, delete $lock."
 trap 'rmdir "$lock"' EXIT
 
-default=$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)
 commit=$(pr_field headRefOid)
 branch=$(pr_field headRefName)
 title=$(pr_field title)
@@ -26,6 +28,7 @@ state=$(pr_field state)
 
 [ "$(pr_field baseRefName)" = "$default" ] || refuse "it doesn't target $default."
 
+result="PR $pr in $repo was already merged."
 if [ "$state" != MERGED ]; then
   [ "$state" = OPEN ] || refuse "it isn't open."
 
@@ -37,10 +40,11 @@ if [ "$state" != MERGED ]; then
 
   gh pr merge "$pr" --squash --match-head-commit "$commit" --subject "$title (#$pr)" --body ""
   [ "$(pr_field state)" = MERGED ] || refuse "GitHub didn't confirm the merge."
+  result="Merged PR $pr into $default in $repo."
 fi
 
 remaining=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
 if [ "$remaining" = "$commit" ]; then
   gh api --method DELETE "repos/{owner}/{repo}/git/refs/heads/$branch" --silent
 fi
-echo "Merged PR $pr into $default."
+echo "$result"
