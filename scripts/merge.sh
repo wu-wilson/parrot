@@ -3,6 +3,7 @@ set -euo pipefail
 unset AI_AGENT CLAUDECODE
 
 pr=$1
+cd "${2:-.}"
 
 refuse() {
   echo "PR $pr wasn't merged: $1"
