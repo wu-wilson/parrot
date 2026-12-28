@@ -22,9 +22,39 @@ runs() {
 
 merges='gh +(-R +[^ ]+ +)?pr +merge|/pulls/[^/ ]+/merge|mergePullRequest'
 approves='approve\.sh"? +["$0-9]|repos/[^ ]+/statuses/'
-pushes='git +(-[cC] +[^ ]+ +|-[^ ]+ +)*push'
+word=$'((\\\\.|"[^"]*"|\'[^\']*\'|[^[:space:];&|()<>"\'\\\\])+)'
+pushes="git +(-[cC] +($word|[^ ]+) +|-[^ ]+ +)*push"
+moves=$'(^|[;&|(\n])[[:space:]]*cd +'$word'(.*)'
+subshell='(.*)\([^()]*\)(.*)'
 rest=$'[^;&|\n]*'
 protected='(master|main)'
+
+pushes_from_protected() {
+  local before=$command push steps folder path branch
+  while [[ $before =~ (.*)($pushes) ]]; do
+    before=${BASH_REMATCH[1]}
+    push=${BASH_REMATCH[2]}
+
+    steps=$before
+    while [[ $steps =~ $subshell ]]; do
+      steps=${BASH_REMATCH[1]}${BASH_REMATCH[2]}
+    done
+    steps+=${push// -C /;cd }
+
+    folder=$cwd
+    while [[ $steps =~ $moves ]]; do
+      path=${BASH_REMATCH[2]//[\"\'\\]/}
+      steps=${BASH_REMATCH[4]}
+      path=${path/#\~/$HOME}
+      [[ $path == /* ]] || path=$folder/$path
+      [ -d "$path" ] && folder=$path || folder=$cwd
+    done
+
+    branch=$(git -C "$folder" branch --show-current 2>/dev/null || git -C "$cwd" branch --show-current)
+    [[ $branch =~ ^$protected$ ]] && return
+  done
+  return 1
+}
 
 if runs "$merges"; then
   block "PRs are only merged with wstack's merge.sh."
@@ -35,7 +65,7 @@ if runs "$approves" && [ "$agent" != wstack:reviewer ]; then
 fi
 
 if runs "$pushes$rest[ :+/\"']$protected(\$|[[:space:];&|)\"'])" ||
-  { runs "$pushes" && [[ $(git -C "$cwd" branch --show-current) =~ ^$protected$ ]]; }; then
+  pushes_from_protected; then
   [[ $agent == wstack:* ]] && block "Push to your own branch and open a PR instead."
   jq -n '{hookSpecificOutput: {
     hookEventName: "PreToolUse",
