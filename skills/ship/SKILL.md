@@ -85,4 +85,4 @@ Delete whatever the task left behind, including anything from an earlier run: it
 
 Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own.
 
-End with a report that links to each merged PR and covers how it was tested, what couldn't be checked, the choices you made along the way, the problems that didn't block a merge and anything left to do.
+End with a report that links to each merged PR and covers how it was tested, where the test scripts are, what couldn't be checked, the choices you made along the way, the problems that didn't block a merge and anything left to do.
