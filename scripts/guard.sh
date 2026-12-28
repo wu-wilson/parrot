@@ -46,7 +46,7 @@ fi
 branch=$(git -C "$cwd" -C "$folder" branch --show-current 2>/dev/null || git -C "$cwd" branch --show-current)
 
 if runs "$pushes$rest([ :+/\"']$protected|--all|--mirror)(\$|[[:space:];&|)>\"'])" || [[ $branch =~ ^$protected$ ]]; then
-  [[ $agent == wstack:* ]] && block "Push to your own branch and open a PR instead."
+  [[ $agent == wstack:* ]] && block "Push your own branch instead, like this: cd <its folder> && git push. Then open a PR."
   jq -n '{hookSpecificOutput: {
     hookEventName: "PreToolUse",
     permissionDecision: "ask",
