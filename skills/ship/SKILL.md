@@ -79,7 +79,7 @@ Only ask the user when:
 
 Ask in a normal message, not with AskUserQuestion, so the other PRs keep moving while you wait. Then pass the answer on to every builder and reviewer it affects.
 
-If an approval gets blocked, ask to allow `approve.sh` for that PR only. Once the user agrees, add the rule to the repo's `.claude/settings.local.json`, have the same reviewer approve again, and delete the rule after the merge. Don't keep retrying without it, start another reviewer or suggest merging without the approval.
+If an approval gets blocked, ask to allow `approve.sh` for that PR only. Once the user agrees, add the rule to `.claude/settings.local.json` in this session's repo with Edit or Write, have the same reviewer approve again, and delete the rule after the merge. Don't keep retrying without it, start another reviewer or suggest merging without the approval.
 
 The user may be on their phone, so ask for something they can answer or do from there. If it has to be done on their computer, say so and why.
 
