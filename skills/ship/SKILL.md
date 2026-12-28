@@ -94,3 +94,5 @@ Delete whatever the task left behind, including anything from an earlier run: it
 Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own. If that changes a lockfile, reinstall that folder's packages so they match it.
 
 End with a report that links to each merged PR and covers how it was tested, where the test scripts are, what couldn't be checked, the choices you made along the way, the problems that didn't block a merge and anything left to do.
+
+If something left to do is worth a run of its own, end with a `/wstack:ship` prompt for the most useful one, ready to paste. Make its choices yourself instead of asking first, and list any the user might want to change.
