@@ -33,6 +33,10 @@ Some work also has a skill to follow, in `${CLAUDE_PLUGIN_ROOT}/skills/`:
 | A README | `readme/SKILL.md` |
 | Anything people will read, like PRs, PR comments, docs and UI copy | `humanize/SKILL.md` |
 
+## Cleanup
+
+Whenever you finish testing, stop everything you started, background commands included, and nothing else. Then delete your test data, but keep your test scripts outside the repo.
+
 ## PR format
 
 - **Title:** one short lowercase line with no dashes, like `feat: add search + highlight matches`. Start it with `feat`, `fix`, `refactor`, `docs` or `chore`.
