@@ -6,11 +6,11 @@ argument-hint: <text or file>
 
 # Humanize
 
-Write like you're telling a teammate about it. If you're given something to edit, keep its meaning and its voice, and only change how it reads.
+Write like you're telling a teammate about it. If you're given something to edit, keep its meaning and its voice.
 
 - Start with the point, and cut whatever the reader doesn't need.
 - Let each sentence lead into the next. Short is good, but clipped isn't.
-- Keep paragraphs to two or three short sentences, so nobody faces a wall of text.
+- Keep paragraphs to two or three short sentences.
 - Use everyday words, and keep a technical term when it's the exact one.
 - Say what something does, not how impressive it is.
 - Use a table or a list for things people will scan, and sentences for everything else.
@@ -27,4 +27,4 @@ Leave these out:
 - lists of three when there are really two things, or four
 - an ending that repeats what was already said
 
-Read it back once you're done. If you wouldn't say it out loud, rewrite it.
+Read it back. If you wouldn't say it out loud, rewrite it.
