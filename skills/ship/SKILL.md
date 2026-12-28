@@ -81,6 +81,8 @@ Ask in a normal message, not with AskUserQuestion, so the other PRs keep moving 
 
 If an approval gets blocked, ask to allow `approve.sh` for that PR only. Once the user agrees, add the rule to the repo's `.claude/settings.local.json`, have the same reviewer approve again, and delete the rule after the merge. Don't keep retrying without it, start another reviewer or suggest merging without the approval.
 
+The user may be on their phone, so ask for something they can answer or do from there. If it has to be done on their computer, say so and why.
+
 For anything else, make the most sensible choice and keep going.
 
 ## Finish
