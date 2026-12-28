@@ -37,6 +37,8 @@ Some work also has a skill to follow, in `${CLAUDE_PLUGIN_ROOT}/skills/`:
 
 Whenever you finish testing, stop everything you started, background commands included, and nothing else. Then delete your test data, but keep your test scripts outside the repo.
 
+Run each delete as its own command with exact paths, because one that's hard to check can stop and ask the user for permission.
+
 ## PR format
 
 - **Title:** one short lowercase line with no dashes, like `feat: add search + highlight matches`. Start it with `feat`, `fix`, `refactor`, `docs` or `chore`.
