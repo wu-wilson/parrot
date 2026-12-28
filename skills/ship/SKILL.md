@@ -60,6 +60,8 @@ Merge approved PRs one at a time:
 
 Each merge leaves the other PRs behind the default branch, so have the next PR's builder update it before the review. The rest can wait until their turn.
 
+Don't deploy anything unless the task asks for it.
+
 ## When to ask
 
 Only ask the user when:
