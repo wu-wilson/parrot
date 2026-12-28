@@ -22,39 +22,11 @@ runs() {
 
 merges='gh +(-R +[^ ]+ +)?pr +merge|/pulls/[^/ ]+/merge|mergePullRequest'
 approves='approve\.sh"? +["$0-9]|repos/[^ ]+/statuses/'
-word=$'((\\\\.|"[^"]*"|\'[^\']*\'|[^[:space:];&|()<>"\'\\\\])+)'
-pushes="git +(-[cC] +($word|[^ ]+) +|-[^ ]+ +)*push"
-moves=$'(^|[;&|(\n])[[:space:]]*cd +'$word'(.*)'
-subshell='(.*)\([^()]*\)(.*)'
-rest=$'[^;&|\n]*'
+pushes='git +(-[cC] +[^ ]+ +|-[^ ]+ +)*push'
+rest=$'(\\\\\n|[^;&|\n])*'
 protected='(master|main)'
-
-pushes_from_protected() {
-  local before=$command push steps folder path branch
-  while [[ $before =~ (.*)($pushes) ]]; do
-    before=${BASH_REMATCH[1]}
-    push=${BASH_REMATCH[2]}
-
-    steps=$before
-    while [[ $steps =~ $subshell ]]; do
-      steps=${BASH_REMATCH[1]}${BASH_REMATCH[2]}
-    done
-    steps+=${push// -C /;cd }
-
-    folder=$cwd
-    while [[ $steps =~ $moves ]]; do
-      path=${BASH_REMATCH[2]//[\"\'\\]/}
-      steps=${BASH_REMATCH[4]}
-      path=${path/#\~/$HOME}
-      [[ $path == /* ]] || path=$folder/$path
-      [ -d "$path" ] && folder=$path || folder=$cwd
-    done
-
-    branch=$(git -C "$folder" branch --show-current 2>/dev/null || git -C "$cwd" branch --show-current)
-    [[ $branch =~ ^$protected$ ]] && return
-  done
-  return 1
-}
+moves="^ *(cd|git +-C) +[\"']?([^ \"';&|]+)[\"']? *(&&.*|push$rest)\$"
+elsewhere='[^a-z0-9](cd|pushd)[^a-z0-9]|git +(-|checkout|switch)|[^&>]&[^&>]'
 
 if runs "$merges"; then
   block "PRs are only merged with wstack's merge.sh."
@@ -64,8 +36,16 @@ if runs "$approves" && [ "$agent" != wstack:reviewer ]; then
   block "Only a wstack:reviewer can approve a PR."
 fi
 
-if runs "$pushes$rest[ :+/\"']$protected(\$|[[:space:];&|)\"'])" ||
-  pushes_from_protected; then
+runs "$pushes" || exit 0
+
+folder=.
+if runs "$moves"; then
+  folder=${BASH_REMATCH[2]}
+  [[ ${BASH_REMATCH[3]} =~ $elsewhere ]] && folder=.
+fi
+branch=$(git -C "$cwd" -C "$folder" branch --show-current 2>/dev/null || git -C "$cwd" branch --show-current)
+
+if runs "$pushes$rest([ :+/\"']$protected|--all|--mirror)(\$|[[:space:];&|)>\"'])" || [[ $branch =~ ^$protected$ ]]; then
   [[ $agent == wstack:* ]] && block "Push to your own branch and open a PR instead."
   jq -n '{hookSpecificOutput: {
     hookEventName: "PreToolUse",
