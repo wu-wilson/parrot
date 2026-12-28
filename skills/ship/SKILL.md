@@ -91,6 +91,6 @@ Once everything has merged, stop anything this task left running, like a server 
 
 Delete whatever the task left behind, including anything from an earlier run: its worktrees, local branches, test databases and temp files. Keep the test scripts, since the next task may reuse them, and leave anything you're not sure the task made.
 
-Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own.
+Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own. If that changes a lockfile, reinstall that folder's packages so they match it.
 
 End with a report that links to each merged PR and covers how it was tested, where the test scripts are, what couldn't be checked, the choices you made along the way, the problems that didn't block a merge and anything left to do.
