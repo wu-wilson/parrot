@@ -10,23 +10,26 @@ block() {
   exit 2
 }
 
-cwd=$(field .cwd) || block "wstack needs jq to check this command."
+cwd=$(field .cwd) || block "wstack can't check commands without jq. Ask the user to install it."
 command=$(field .tool_input.command)
 agent=$(field .agent_type)
-
-[[ $agent == wstack:* ]] || grep -Eqs '": ?"(<command-(message|name)>/?|Launching skill: )wstack:ship[<"]' "$(field .transcript_path)" || exit 0
 
 runs() {
   [[ $command =~ $1 ]]
 }
 
-merges='gh +(-R +[^ ]+ +)?pr +merge|/pulls/[^/ ]+/merge|mergePullRequest'
-approves='approve\.sh"? +["$0-9]|repos/[^ ]+/statuses/'
-pushes='git +(-[cC] +[^ ]+ +|-[^ ]+ +)*push'
+repo='(-(R|-repo)[ =]+[^ ]+ +)?'
+merges="gh +${repo}pr +${repo}merge|/pulls/[^/ ]+/merge|mergePullRequest"
+approves="approve\.sh[\"']? +[\"\$0-9]|repos/[^ ]+/statuses/"
+word="(\"(\\\\.|[^\"\\])*\"|'[^']*'|\\\\.|[^[:space:]\"'\\;&|])+"
+pushes="git +(-[cC] +$word +|-[^ ]+ +)*push"
 rest=$'(\\\\\n|[^;&|\n])*'
 protected='(master|main)'
-moves="^ *(cd|git +-C) +[\"']?([^ \"';&|]+)[\"']? *(&&.*|push$rest)\$"
+moves="^ *(cd|git +-C) +($word) *(&&.*|push$rest)\$"
 elsewhere='[^a-z0-9](cd|pushd)[^a-z0-9]|git +(-|checkout|switch)|[^&>]&[^&>]'
+
+runs "$merges|$approves|$pushes" || exit 0
+[[ $agent == wstack:* ]] || grep -Eqs '": ?"(<command-(message|name)>/?|Launching skill: )wstack:ship[<"]' "$(field .transcript_path)" || exit 0
 
 if runs "$merges"; then
   block "PRs are only merged with wstack's merge.sh."
@@ -40,8 +43,8 @@ runs "$pushes" || exit 0
 
 folder=.
 if runs "$moves"; then
-  folder=${BASH_REMATCH[2]}
-  [[ ${BASH_REMATCH[3]} =~ $elsewhere ]] && folder=.
+  folder=$(tr -d "\"'\\\\" <<<"${BASH_REMATCH[2]}")
+  [[ ${BASH_REMATCH[5]} =~ $elsewhere ]] && folder=.
 fi
 branch=$(git -C "$cwd" -C "$folder" branch --show-current 2>/dev/null || git -C "$cwd" branch --show-current)
 
@@ -50,6 +53,6 @@ if runs "$pushes$rest([ :+/\"']$protected|--all|--mirror)(\$|[[:space:];&|)>\"']
   jq -n '{hookSpecificOutput: {
     hookEventName: "PreToolUse",
     permissionDecision: "ask",
-    permissionDecisionReason: "This pushes straight to the default branch without a PR."
+    permissionDecisionReason: "This may push straight to the default branch without a PR."
   }}'
 fi
