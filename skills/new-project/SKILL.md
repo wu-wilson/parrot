@@ -6,7 +6,7 @@ user-invocable: false
 
 # New project
 
-Start new projects with these tools and this layout, unless the user asks for something else. If the project already exists, keep what it has.
+Start new projects with these tools, this layout and a default branch called `master`, unless the user asks for something else. If the project already exists, keep what it has.
 
 ## Tools
 
