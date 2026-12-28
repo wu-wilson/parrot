@@ -17,7 +17,7 @@ latest=$(gh pr view "$pr" --json headRefOid --jq .headRefOid)
 
 [ "$commit" = "$latest" ] || refuse "you're not on its latest commit."
 [ -z "$(git status --porcelain)" ] || refuse "this copy has changes that aren't in the PR."
-grep -qs '```' "$proof" || refuse "it needs proof. Pass a file with the commands you ran and what they printed."
+grep -qs '```' "$proof" || refuse "it needs proof. Pass a file with the commands you ran and what they printed, in code blocks."
 
 visible=$(LC_ALL=C sed '/<details/,/<\/details>/d' "$proof" | wc -w | tr -d ' ')
 [ "$visible" -lt 150 ] || refuse "the visible part of your proof is $visible words. Keep it under 150 and put the output inside <details>."
