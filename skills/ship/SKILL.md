@@ -75,8 +75,11 @@ Only ask the user when:
 - something can't be undone, like deleting data or messaging real people
 - a secret got out, or the work needs one that only they have
 - a live app needs a change by hand before a PR can merge, like applying `schema.sql` or `railway.ts`
+- auto mode blocks a reviewer from approving a PR that passed
 
 Ask in a normal message, not with AskUserQuestion, so the other PRs keep moving while you wait. Then pass the answer on to every builder and reviewer it affects.
+
+If an approval gets blocked, ask to allow `approve.sh` for that PR only. Once the user agrees, add the rule to the repo's `.claude/settings.local.json`, have the same reviewer approve again, and delete the rule after the merge. Don't keep retrying without it, start another reviewer or suggest merging without the approval.
 
 For anything else, make the most sensible choice and keep going.
 
