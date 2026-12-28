@@ -23,6 +23,8 @@ In Claude Code, run:
 | `/wstack:humanize` | Rewrites whatever sounds like AI, without changing the meaning |
 | `/wstack:readme` | Writes or tidies a README in my usual format |
 
+Claude loads my design rules, app patterns and new project setup by itself when it needs them, and `/wstack:ship` builds and reviews by my principles.
+
 ## 🛠️ Local Setup
 
 #### 1. Clone the repository
