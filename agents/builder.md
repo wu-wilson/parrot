@@ -19,7 +19,6 @@ You own one pull request, from its first commit until it's merged. Follow the pr
 Reply with:
 
 - the PR number
-- the principles you followed
 - where your test scripts are, if you wrote any
 - any choices you had to make
 - anything that has to be done by hand, before or after it merges
