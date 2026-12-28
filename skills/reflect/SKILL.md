@@ -19,4 +19,4 @@ Each label says what you'd do in a few plain words, so it makes sense by itself.
 
 Save the rest for the last message of your turn, because the user may never see text before a pop-up or a tool call. Answer what they asked in full. For each pick, show their words, the exact wording and the file, so they can change it. If they picked something, send it once ship's first agents are working.
 
-Changes to wstack go in one PR from the user's own clone, because updates replace the installed copy. If you don't know where the clone is, ask. Changes to this project's `CLAUDE.md` get their own PR here.
+Changes to wstack go in one PR from the user's own clone. If you don't know where the clone is, ask. Changes to this project's `CLAUDE.md` get their own PR here.

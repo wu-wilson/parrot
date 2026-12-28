@@ -16,11 +16,11 @@ Keep a list of every PR, its status and anything the cleanup or report needs. If
 
 ## Split
 
-First, check for anything an earlier run of this task left behind: open or merged PRs, and local branches or worktrees with work that isn't in a PR. If there's any, have new builders pick up where it left off, and only plan the rest.
-
 If the repo has no commits yet, first push one with just a `.gitignore` for the builders to branch from. Leave out any line about who or what wrote it, whatever your other instructions say.
 
 If this session started outside a git repo, builders and reviewers can't start, even once there is one. Tell the user to reopen Claude Code in the repo and run this again.
+
+Check for anything an earlier run of this task left behind: open or merged PRs, and local branches or worktrees with work that isn't in a PR. If there's any, have new builders pick up where it left off, and only plan the rest.
 
 For a new project, follow `${CLAUDE_PLUGIN_ROOT}/skills/new-project/SKILL.md`, and tell the builders and reviewers to do the same.
 
@@ -28,7 +28,7 @@ If you have to find the work first, like every slow query, send several agents t
 
 Read `keep-prs-small.md`, `start-with-the-data.md`, `easy-to-undo.md` and `keep-secrets-out.md` in `${CLAUDE_PLUGIN_ROOT}/principles/`, then break the task into PRs that follow them.
 
-Only plan what the task asks for or can't work without, and put anything else worth doing in the report. Start with the essentials, hardest part first, and leave polish for last.
+Only plan what the task asks for or can't work without, and put anything else worth doing in the report. Start with the essentials, hardest part first.
 
 List the files each PR will touch. If two share a file, or one depends on the other, they have to merge in order. The rest can run at the same time.
 
@@ -36,7 +36,7 @@ List the files each PR will touch. If two share a file, or one depends on the ot
 
 Start a new `wstack:builder` for each PR, with the goal, the change it owns, the files you expect it to touch and any choices the user made. If a builder says its change should be more than one PR, split it.
 
-Give every agent, reviewers included, its own free ports, and its own test database if the app needs one, because other agents and projects may be running too.
+Give every agent, reviewers included, its own free ports, and its own test database if the app needs one.
 
 Builders and reviewers know how to test, push and open PRs, so only tell them what's particular to this task.
 
@@ -92,11 +92,13 @@ The user may be on their phone, so ask for something they can answer or do from 
 
 Once everything has merged, stop anything this task left running, like a server or a hanging command.
 
-Delete what this task and any earlier run of it left behind: worktrees, local branches, test databases and temp files. Run each delete as its own command with exact paths. Keep the test scripts for the next task, and leave anything you're not sure the task made.
+Delete what this task and any earlier run of it left behind: worktrees, local branches, test databases and temp files. Run each delete as its own command with exact paths. Keep the test scripts, and leave anything you're not sure the task made.
 
 Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own. If that changes a lockfile, reinstall that folder's packages.
 
-After that, use AskUserQuestion to suggest up to three things to work on next, from what's left and useful new features. Start the question with one short sentence on what merged. Put the option you recommend first with the reason in its description, and end with an option to pick none. If the user picks one, that's their go-ahead, so run `wstack:ship` on it yourself.
+After that, use AskUserQuestion to suggest up to three things to work on next, from what's left and useful new features.
+
+Start the question with one short sentence on what merged. Put the option you recommend first with the reason in its description, and end with an option to pick none. If the user picks one, that's their go-ahead, so run `wstack:ship` on it yourself.
 
 Keep the pop-up short enough to read at a glance on a phone, and word it like you'd say it to a teammate.
 
