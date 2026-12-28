@@ -2,7 +2,6 @@
 name: ship
 description: Take a task all the way to merged pull requests. Use only when the user runs it, picks it at the end of a run, or approves it in wstack:reflect.
 argument-hint: <task>
-allowed-tools: Bash("${CLAUDE_PLUGIN_ROOT}/scripts/merge.sh" *)
 ---
 
 # Ship
@@ -39,7 +38,7 @@ Give every agent, reviewers included, its own free ports, and its own test datab
 
 Builders and reviewers already know how to test, push and open PRs, so only tell them what's particular to this task.
 
-Agents start in a worktree of this session's repo. If the task is for another repo, give them its path, and have each one make a worktree of it outside both repos, run everything from there and follow that repo's `CLAUDE.md`. Run `merge.sh` from that repo too, in a subshell so this session stays where it is.
+Agents start in a worktree of this session's repo. If the task is for another repo, give them its path, and have each one make a worktree of it outside both repos, run everything from there and follow that repo's `CLAUDE.md`. Run `merge.sh` with that repo's path after the PR number instead of using `cd`, because permission rules only cover commands that start with the script.
 
 If a PR has to wait for another, start its builder as soon as that one is open, and say which PR it builds on. Tell the waiting builder whenever that PR changes, and again once it merges, so the builder can open its own.
 
