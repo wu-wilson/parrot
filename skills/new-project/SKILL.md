@@ -53,8 +53,6 @@ README.md        follows the wstack:readme skill
 CLAUDE.md        what Claude needs to know about the project
 ```
 
-Keep routes thin. A route checks its input, calls a service and sends back the result.
-
 ## CLAUDE.md
 
 Use the headings What This Is, Architecture, Commands, Key Decisions and Do NOT. Commands says how to run, check and deploy the project, and Do NOT always starts with these two:
