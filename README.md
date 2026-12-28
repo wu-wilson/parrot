@@ -19,7 +19,7 @@ In Claude Code, run:
 | --- | --- |
 | `/wstack:ship` | Splits a task into PRs, then builds, reviews and merges them |
 | `/wstack:explain` | Explains anything in plain words, or step by step if you ask |
-| `/wstack:reflect` | Turns your corrections from a session into rules, once you approve them |
+| `/wstack:reflect` | Turns your corrections from a session into rules, and ships the ones you approve |
 | `/wstack:humanize` | Rewrites whatever sounds like AI, without changing the meaning |
 | `/wstack:readme` | Writes or tidies a README in my usual format |
 

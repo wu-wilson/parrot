@@ -15,4 +15,4 @@ Give at most five suggestions, with the most useful first. For each one, show wh
 
 Follow the `wstack:humanize` skill for the wording. If nothing is worth keeping, say so.
 
-Don't change anything until the user approves it. Then edit their own clone of wstack, since the installed copy gets replaced with every update, and leave the commit to them. If you don't know where the clone is, ask.
+Don't change anything yourself. Use AskUserQuestion to ask whether to ship all, some or none of them. If they approve any, run `wstack:ship` with the exact wording, as one PR to their own clone of wstack, since the installed copy gets replaced with every update. A suggestion for this project's `CLAUDE.md` gets its own PR here. If you don't know where the clone is, ask.
