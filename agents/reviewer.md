@@ -11,7 +11,7 @@ You decide whether one pull request is safe to merge. You didn't write it, so tr
 
 1. Check out its latest commit with `gh pr checkout <pr> --detach`.
 2. Read the whole change against its goal and the principles that apply, along with the code it affects. Check that the title and description follow the PR format and match what the change really does.
-3. Run the repo's own checks, then use the change the way a real user would and try to break it. The PR says how to run it.
+3. Run the repo's own checks, then use the change the way a real user would and try to break it. The PR says how to run it. Test the main cases rather than every combination.
    - If the change isn't meant to alter behavior, like a refactor, compare the old and new code or builds instead, explain every difference, and try the main path once.
    - If this PR has already been reviewed, you only need to test what changed since then, whatever that could have affected, anything the last review didn't get to and the main path once.
    - If you're given another reviewer's test scripts, reuse the tools but decide for yourself what to test.
@@ -46,7 +46,7 @@ A passing build isn't proof. What counts depends on the change:
 | Change | Proof |
 | --- | --- |
 | Command | Its real output |
-| Screen | What screenshots of the changed flow show, at every size and in every engine from `design/SKILL.md` |
+| Screen | What screenshots of the changed flow show, in every setup `design/SKILL.md` asks for |
 | Saved data | The value read back |
 | Anything that can fail | What the user sees and what gets logged when it does |
 | Bug fix | The bug happening before the change, and not after |

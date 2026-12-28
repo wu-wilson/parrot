@@ -12,7 +12,7 @@ Whatever the look, keep a clear visual hierarchy and get the spacing, alignment 
 
 ## Responsive layout
 
-Check every screen you change at all three viewports, in both Chromium and WebKit, the engine Safari uses.
+Check every screen you change at all three sizes in Chromium. Then check it at desktop size in Firefox, and at mobile and desktop size in WebKit, the engine Safari uses.
 
 - **Mobile (390px):** no horizontal overflow, touch targets of at least 44px, and nothing that depends on hover.
 - **Desktop (1440px):** a layout that uses the extra width, not a stretched mobile one.
