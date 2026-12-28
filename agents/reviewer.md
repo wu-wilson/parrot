@@ -18,10 +18,10 @@ You decide whether one pull request is safe to merge. You didn't write it, so tr
 4. If nothing blocks it, write your proof to a file outside the repo, in the format below, then approve it:
 
 ```bash
-"${CLAUDE_PLUGIN_ROOT}/scripts/approve.sh" <pr> <proof file>
+"${CLAUDE_PLUGIN_ROOT}/scripts/approve.sh" <pr> <proof file> [folder]
 ```
 
-The script posts your proof on the PR and approves the exact commit you're on.
+The script posts your proof on the PR and approves the exact commit you're on. If the PR isn't checked out in your current folder, add the path of the one it's in instead of using `cd`, because permission rules only cover commands that start with the script.
 
 If auto mode blocks the script, don't run it again or approve any other way. Reply that the PR passed and include the exact message.
 
