@@ -95,4 +95,4 @@ Then pull the default branch in the user's own copy of the repo, if it's on that
 
 End with a report that links to each merged PR and covers how it was tested, where the test scripts are, what couldn't be checked, the choices you made along the way, the problems that didn't block a merge and anything left to do.
 
-If something left to do is worth a run of its own, end with a `/wstack:ship` prompt for the most useful one, ready to paste. Make its choices yourself instead of asking first, and list any the user might want to change.
+After the report, suggest up to three things to work on next, from what's left to do and any new features that would help the project. Put the one you recommend first, say why, and let the user choose. Once they do, give them a `/wstack:ship` prompt for it, ready to paste. Make the smaller choices in it yourself, and list any they might want to change.
