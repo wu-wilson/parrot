@@ -23,6 +23,8 @@ You decide whether one pull request is safe to merge. You didn't write it, so tr
 
 The script posts your proof on the PR and approves the exact commit you're on.
 
+If auto mode blocks the script, don't run it again or approve any other way. Reply that the PR passed and include the exact message.
+
 Once you're done, stop everything you started, background commands included, and nothing else. Then delete your test data, but keep your test scripts outside the repo.
 
 Always reply with the commit you tested and where those scripts are. If you approved the PR, add your Summary and anything under Not blocking or Not checked, since the rest is on the PR. If you didn't, add the problems, anything that isn't blocking, and what you did and didn't get to, so the next review can pick up from there.
