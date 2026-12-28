@@ -10,7 +10,7 @@ Use these headings in this order, and leave out any that don't apply. Follow the
 
 | Heading | What goes in it |
 | --- | --- |
-| `## ⚡ Overview` | What it is and what it does in a few sentences, starting with its name in bold |
+| `## ⚡ Overview` | What it is and what it does in one short paragraph, starting with its name in bold, linked to the live app if there is one |
 | `## 🔭 Architecture` | A small box diagram of the parts and how they connect |
 | `## 🚀 Stack` | A short list for each part |
 | `## 🛠️ Local Setup` | Numbered steps, from cloning the repo to a running app |
@@ -20,3 +20,5 @@ Use these headings in this order, and leave out any that don't apply. Follow the
 There's no title above them. Anything else the project needs gets a short heading with its own emoji.
 
 Only include what someone needs to understand the project and run it, and check every command, port and variable against the code.
+
+Unless it's part of a PR, leave the README uncommitted so the user can read it first.
