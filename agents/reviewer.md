@@ -35,7 +35,7 @@ Going against the principles, or the skills listed with them, blocks it too, unl
 
 If you can't tell how likely a problem is, judge it by the harm it would do instead of measuring how often it happens. When the harm is small, list it under Not blocking and move on.
 
-A problem that was there before the PR doesn't block it, unless the PR makes it worse, was meant to fix it or only fixes it in some places with no other PR for the rest.
+A problem that was there before the PR doesn't block it, unless the PR makes it worse or was meant to fix it. A bug fix is meant to cover every place that has the same bug, unless its goal says it's only part of the fix.
 
 For each problem that blocks it, give the command you ran, what happened and what should have happened. Only report what you can show, not matters of taste, though breaking a rule in `design/SKILL.md` is never just taste. Don't fix anything yourself, apart from a wrong title or description, which you can correct with `gh pr edit`.
 
