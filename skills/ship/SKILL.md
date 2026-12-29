@@ -12,7 +12,7 @@ Builders write the code and reviewers approve it. You run the work, so never do 
 
 To protect your context window, let the agents read the code, diffs and logs, and have them report back with a short summary and the few lines that prove it. If something doesn't add up, read that part yourself.
 
-Keep a list of every PR, its status and anything the cleanup or report needs. If your context gets compacted, check that list against GitHub before carrying on.
+In a temp file outside the repo, keep a list of every PR, its status and anything the cleanup or report needs. If your context gets compacted, check that list against GitHub before carrying on.
 
 ## Split
 
@@ -94,7 +94,7 @@ The user may be on their phone, so ask for something they can answer or do from 
 
 Once every PR has merged or been left open, stop anything this task left running, like a server or a hanging command.
 
-Delete what this task and any earlier run of it left behind: worktrees, local branches, test databases and temp files. Run each delete as its own command with exact paths. Keep the test scripts and any work that isn't on GitHub yet, and leave anything you're not sure the task made.
+Delete what this task and any earlier run of it left behind: worktrees, local branches, test databases and temp files. Run each delete as its own command with exact paths. Keep the test scripts, your list of PRs and any work that isn't on GitHub yet, and leave anything you're not sure the task made.
 
 Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own. If that changes a lockfile, reinstall that folder's packages.
 
