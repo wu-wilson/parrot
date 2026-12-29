@@ -70,7 +70,7 @@ For another repo, add its path instead of using `cd`.
 
 Each merge leaves the other PRs behind the default branch, so have the next PR's builder update it before the review. The rest can wait.
 
-Don't deploy unless the task asks for it.
+Don't deploy unless the task asks for it or the user picks it at the end of the run.
 
 ## When to ask
 
@@ -98,15 +98,17 @@ Delete what this task and any earlier run of it left behind: worktrees, local br
 
 Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own. If that changes a lockfile, reinstall that folder's packages.
 
-After that, use AskUserQuestion to suggest up to three things to work on next, from what's left and useful new features.
+After that, use AskUserQuestion to suggest up to three things to do next, from what's left and useful new features. If anything that merged won't be live until it's deployed by hand, and the project says how, make deploying it one of the three and say that it changes the live app.
 
-Start the question with one short sentence on what merged. Put the option you recommend first with the reason in its description, and end with an option to pick none. If the user picks one, that's their go-ahead, so run `wstack:ship` on it yourself.
+Start the question with one short sentence on what merged, or why nothing did. Put the option you recommend first with the reason in its description, and end with an option to pick none.
 
 Keep the pop-up short enough to read at a glance on a phone, and word it like you'd say it to a teammate.
 
 Each label says what you'd do in a few plain words, so it makes sense by itself. Each description is one short sentence of about a dozen words. Always add a second one for anything that could change the user's mind, like a way around a check, or something it deletes or can't undo, but for nothing else.
 
-Save the report for the last message of your turn, because the user may never see text before a pop-up or a tool call. If they picked something, send it once the next run's first agents are working.
+If the user picks one, that's their go-ahead, so run `wstack:ship` on it yourself. A deploy doesn't need a new run, so do it the way the project says, just this once, and check that the new version is live.
+
+Save the report for the last message of your turn, because the user may never see text before a pop-up or a tool call. If they picked something, send it once the deploy is done or the next run's first agents are working.
 
 Link to each PR, and cover:
 
@@ -115,5 +117,6 @@ Link to each PR, and cover:
 - what couldn't be checked
 - the choices you made
 - problems that didn't block a merge
+- how any deploy went, and anything that isn't live yet
 - anything left to do
 - what any new run is building and your choices for it, so the user can change them
