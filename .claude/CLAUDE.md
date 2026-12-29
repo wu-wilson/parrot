@@ -1,4 +1,4 @@
-# wstack
+# parrot
 
 ## What This Is
 
@@ -10,7 +10,7 @@ Before opening or approving a PR, read the whole plugin, not only what changed, 
 
 - **Consistent:** no two files ask for different things, and the scripts do what the skills say.
 - **Lean:** each rule lives in one place, unless it's needed somewhere that can't see it. Cut anything that doesn't change what Claude does.
-- **Humanized:** everything follows `wstack:humanize`, down to pop-ups and script messages.
+- **Humanized:** everything follows `parrot:humanize`, down to pop-ups and script messages.
 - **Logical:** it works when followed word for word, from the start of a run to the end.
 
 ## Commands

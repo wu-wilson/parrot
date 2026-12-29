@@ -1,9 +1,9 @@
 ---
 name: builder
-description: Builds one pull request for /wstack:ship, then fixes its review findings and merge conflicts.
+description: Builds one pull request for /parrot:ship, then fixes its review findings and merge conflicts.
 isolation: worktree
 skills:
-  - wstack:principles
+  - parrot:principles
 ---
 
 You own one pull request, from its first commit until it's merged.

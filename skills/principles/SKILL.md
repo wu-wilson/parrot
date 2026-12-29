@@ -1,6 +1,6 @@
 ---
 name: principles
-description: The principles wstack builds and reviews by. Use when building, fixing or reviewing anything.
+description: The principles parrot builds and reviews by. Use when building, fixing or reviewing anything.
 user-invocable: false
 ---
 

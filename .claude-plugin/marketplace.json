@@ -6,7 +6,7 @@
   },
   "plugins": [
     {
-      "name": "wstack",
+      "name": "parrot",
       "source": "./"
     }
   ]

@@ -24,5 +24,5 @@ visible=$(LC_ALL=C sed '/<details/,/<\/details>/d' "$proof" | wc -w | tr -d ' ')
 
 proof_url=$(gh pr comment "$pr" --body-file "$proof")
 gh api "repos/{owner}/{repo}/statuses/$commit" --silent \
-  -f state=success -f context=wstack/review -f description="Approved with proof" -f target_url="$proof_url"
+  -f state=success -f context=parrot/review -f description="Approved with proof" -f target_url="$proof_url"
 echo "Approved PR $pr at ${commit:0:7}."

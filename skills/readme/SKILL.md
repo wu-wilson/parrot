@@ -6,7 +6,7 @@ argument-hint: <what to write or change>
 
 # README
 
-Use these headings in this order, and leave out any that don't apply. Follow the `wstack:humanize` skill for the wording.
+Use these headings in this order, and leave out any that don't apply. Follow the `parrot:humanize` skill for the wording.
 
 | Heading | What goes in it |
 | --- | --- |
