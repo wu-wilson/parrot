@@ -100,7 +100,7 @@ Then pull the default branch in the user's own copy of the repo, if it's on that
 
 After that, use AskUserQuestion to suggest up to three things to work on next, from what's left and useful new features.
 
-Start the question with one short sentence on what merged. Put the option you recommend first with the reason in its description, and end with an option to pick none. If the user picks one, that's their go-ahead, so run `wstack:ship` on it yourself.
+Start the question with one short sentence on what merged, or why nothing did. Put the option you recommend first with the reason in its description, and end with an option to pick none. If the user picks one, that's their go-ahead, so run `wstack:ship` on it yourself.
 
 Keep the pop-up short enough to read at a glance on a phone, and word it like you'd say it to a teammate.
 
