@@ -15,7 +15,7 @@ refuse() {
 commit=$(git rev-parse HEAD)
 latest=$(gh pr view "$pr" --json headRefOid --jq .headRefOid)
 
-[ "$commit" = "$latest" ] || refuse "you're not on its latest commit."
+[ "$commit" = "$latest" ] || refuse "this folder isn't on its latest commit. If you tested the PR in another folder, add that folder to the command. If the PR has a new commit, check it out and test what changed first."
 [ -z "$(git status --porcelain)" ] || refuse "this copy has changes that aren't in the PR."
 grep -qs '```' "$proof" || refuse "it needs proof. Pass a file with the commands you ran and what they printed, in code blocks."
 
