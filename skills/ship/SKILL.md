@@ -94,7 +94,7 @@ The user may be on their phone, so ask for something they can answer or do from 
 
 Once every PR has merged or been left open, stop anything this task left running, like a server or a hanging command.
 
-Delete what this task and any earlier run of it left behind: worktrees, local branches, test databases and temp files. Run each delete as its own command with exact paths. Keep the test scripts, your list of PRs and any work that isn't on GitHub yet, and leave anything you're not sure the task made.
+Delete what this task and any earlier run of it left behind: worktrees, local branches, test databases and temp files, including the screenshots, builds, logs and copied packages saved beside the test scripts. Run each delete as its own command with exact paths. Keep the test scripts themselves, your list of PRs and any work that isn't on GitHub yet, and leave anything you're not sure the task made.
 
 Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own. If that changes a lockfile, reinstall that folder's packages.
 
@@ -118,5 +118,6 @@ Link to each PR, and cover:
 - the choices you made
 - problems that didn't block a merge
 - how any deploy went, and anything that isn't live yet
+- whether the user's copy of the repo is up to date and everything's cleaned up, once you've checked both
 - anything left to do
 - what any new run is building and your choices for it, so the user can change them

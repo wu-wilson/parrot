@@ -16,7 +16,7 @@ Before opening or approving a PR, read the whole plugin, not only what changed, 
 ## Commands
 
 - `claude plugin validate .` shouldn't show a warning that `master` doesn't.
-- `claude --plugin-dir <folder>` tries your branch in a new session, since this one is running another copy.
+- `claude --plugin-dir <folder>` tries your branch in a new session, since this one is running another copy. Start it in a new test folder, and when you're done, run `claude purge --yes <test folder>` so its history isn't left behind.
 
 ## Key Decisions
 

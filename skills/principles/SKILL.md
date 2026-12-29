@@ -8,8 +8,6 @@ user-invocable: false
 
 Each principle matters at a certain point in the work. When you reach that point, read its file in `${CLAUDE_PLUGIN_ROOT}/principles/` before you go on.
 
-At any point, only list environment variables by name, with `bash -c 'compgen -e'`, and never with their values, not even a filtered few.
-
 | When | Read |
 | --- | --- |
 | Splitting a task into PRs, or a PR into commits | `keep-prs-small.md` |
@@ -26,6 +24,8 @@ At any point, only list environment variables by name, with `bash -c 'compgen -e
 | Fixing a bug, or reviewing a fix | `fix-root-causes.md` |
 | Trying a third fix for the same problem | `question-the-assumption.md` |
 
+At any point, only list environment variables by name, with `bash -c 'compgen -e'`, and never with their values, not even a filtered few.
+
 Some work also has a skill to follow, in `${CLAUDE_PLUGIN_ROOT}/skills/`:
 
 | For | Follow |
@@ -37,7 +37,7 @@ Some work also has a skill to follow, in `${CLAUDE_PLUGIN_ROOT}/skills/`:
 
 ## Cleanup
 
-Whenever you finish testing, stop everything you started, background commands included, and nothing else. Check what's still running with `ps axo pid,command | grep <name>`, not `pgrep -fl`, which can print a program's environment. Then delete your test data, but keep your test scripts outside the repo.
+Whenever you finish testing, stop everything you started, background commands included, and nothing else. Check what's still running with `ps axo pid,command | grep <name>`, not `pgrep -fl`, which can print a program's environment. Then delete your test data, screenshots, builds, logs and copied packages, but keep your test scripts outside the repo.
 
 Run each delete as its own command with exact paths, because one that's hard to check can stop and ask the user for permission.
 
