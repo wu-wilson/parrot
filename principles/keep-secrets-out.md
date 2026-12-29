@@ -2,7 +2,11 @@
 
 Passwords, keys and people's personal data should never end up in code, commits, logs or PRs. Once something is pushed, assume it's been seen, because deleting it later doesn't remove it from the history.
 
-Read secrets from the environment, and use fake data when you test. Never print a whole environment, yours or another program's, because it can be full of secrets.
+Read secrets from the environment, and use fake data when you test.
+
+Never list environment variables with their values, yours or another program's, because even a filtered list can catch a secret, like this session's messaging token. List just the names with `bash -c 'compgen -e'`, and only print a value if you know it isn't secret.
+
+To see what's running, use `ps axo pid,command`, because `pgrep -fl` and `ps -E` can print a program's environment.
 
 Before you commit or post anything, read it through for secrets, including command output and screenshots.
 

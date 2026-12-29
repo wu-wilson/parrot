@@ -19,7 +19,7 @@ Each principle matters at a certain point in the work. When you reach that point
 | Adding a condition, a flag or a rule that may exist elsewhere | `one-home-per-rule.md` |
 | Writing something that can be retried, rerun or stopped halfway | `keep-it-idempotent.md` |
 | Changing or deleting stored data, testing with a database, or contacting real people | `easy-to-undo.md` |
-| Using a secret or personal data, inspecting a running program, or committing or posting anything | `keep-secrets-out.md` |
+| Using a secret or personal data, checking environment variables or what's running, or committing or posting anything | `keep-secrets-out.md` |
 | Writing docs, or changing something that docs, docstrings or comments describe | `keep-docs-true.md` |
 | Fixing a bug, or reviewing a fix | `fix-root-causes.md` |
 | Trying a third fix for the same problem | `question-the-assumption.md` |
