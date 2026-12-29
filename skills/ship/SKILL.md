@@ -28,7 +28,7 @@ If you have to find the work first, like every slow query, send several agents t
 
 Read `keep-prs-small.md`, `start-with-the-data.md`, `easy-to-undo.md` and `keep-secrets-out.md` in `${CLAUDE_PLUGIN_ROOT}/principles/`, then break the task into PRs that follow them.
 
-Only plan what the task asks for or can't work without, and put anything else worth doing in the report. Start with the essentials, hardest part first.
+Only plan what the task asks for or can't work without, and put anything else worth doing in the report. Start with any data the rest builds on, then the essentials, hardest part first.
 
 List the files each PR will touch. If two share a file, or one depends on the other, they have to merge in order. The rest can run at the same time.
 
