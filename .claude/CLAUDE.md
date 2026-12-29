@@ -22,6 +22,7 @@ Before opening or approving a PR, read the whole plugin, not only what changed, 
 
 - Ship runs in the main session, which doesn't load the principles skill, so it repeats some of those rules.
 - Ship and reflect both have the pop-up rules, because each loads without the other.
+- The principles skill repeats how to list environment variables and running programs, because agents don't always open `keep-secrets-out.md` for a quick check.
 - The comment cutter is meant to sound fierce.
 - `scripts/guard.sh` reads a command's whole text, so even an `echo` that mentions a merge gets blocked. Test it with examples in a file outside the repo.
 
