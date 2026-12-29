@@ -40,7 +40,7 @@ Give every agent, reviewers included, its own free ports, and its own test datab
 
 Builders and reviewers know how to test, push and open PRs, so only tell them what's particular to this task.
 
-Agents start in a worktree of this session's repo. For a task in another repo, give them its path, and have each one make a worktree of it outside both repos, run everything from there and follow its `CLAUDE.md`.
+Agents start in a worktree of this session's repo. For a task in another repo, give them its path, and have each one make a worktree of it outside both repos, run everything from there and follow its `CLAUDE.md`, not this repo's.
 
 If a PR has to wait for another, start its builder as soon as that one is open, and say which PR it builds on. Tell the builder whenever that PR changes, and once it merges.
 
