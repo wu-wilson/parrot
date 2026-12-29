@@ -52,7 +52,9 @@ Once any cuts are pushed and the PR is next to merge, start a new `wstack:review
 
 Send any problem that blocks the PR to the same builder, then have a new reviewer check the fix. Tell it which commit the last review tested, and what that review found and covered.
 
-If auto mode blocks the approval, ask the user to allow `approve.sh` for that PR only. Once they agree, add the permission rule `Bash("${CLAUDE_PLUGIN_ROOT}/scripts/approve.sh" <pr> *)` to `.claude/settings.local.json` in this session's repo with Edit or Write, have the same reviewer approve again, and delete the rule after the merge. Don't keep retrying without it, start another reviewer or suggest merging without the approval.
+If auto mode blocks the approval, ask the user to allow `approve.sh` for that PR only. Until they agree, don't retry it or start another reviewer. Once they do, add the permission rule `Bash("${CLAUDE_PLUGIN_ROOT}/scripts/approve.sh" <pr> *)` to `.claude/settings.local.json` in this session's repo with Edit or Write, tell the same reviewer the user has allowed it so it can approve again, and delete the rule after the merge.
+
+If they say no, leave that PR open, along with any that depend on it, and put them in the report. Never suggest merging without the approval.
 
 Pass any test scripts on to whoever tests next, whichever PR they're from.
 
@@ -90,9 +92,9 @@ The user may be on their phone, so ask for something they can answer or do from 
 
 ## Finish
 
-Once everything has merged, stop anything this task left running, like a server or a hanging command.
+Once every PR has merged or been left open, stop anything this task left running, like a server or a hanging command.
 
-Delete what this task and any earlier run of it left behind: worktrees, local branches, test databases and temp files. Run each delete as its own command with exact paths. Keep the test scripts, and leave anything you're not sure the task made.
+Delete what this task and any earlier run of it left behind: worktrees, local branches, test databases and temp files. Run each delete as its own command with exact paths. Keep the test scripts and any work that isn't on GitHub yet, and leave anything you're not sure the task made.
 
 Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own. If that changes a lockfile, reinstall that folder's packages.
 
@@ -106,8 +108,9 @@ Each label says what you'd do in a few plain words, so it makes sense by itself.
 
 Save the report for the last message of your turn, because the user may never see text before a pop-up or a tool call. If they picked something, send it once the next run's first agents are working.
 
-Link to each merged PR, and cover:
+Link to each PR, and cover:
 
+- why any were left open, and where to find work that isn't on GitHub yet
 - how it was tested, and where the test scripts are
 - what couldn't be checked
 - the choices you made
