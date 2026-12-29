@@ -1,6 +1,7 @@
 ---
 name: reflect
 description: Turn the user's corrections from this conversation into rules. Use only when they ask you to reflect on it.
+argument-hint: <question or request>
 ---
 
 # Reflect
