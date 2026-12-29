@@ -12,7 +12,7 @@ Builders write the code and reviewers approve it. You run the work, so never do 
 
 To protect your context window, let the agents read the code, diffs and logs, and have them report back with a short summary and the few lines that prove it. If something doesn't add up, read that part yourself.
 
-Keep a list of every PR, its status and anything the cleanup or report needs. If your context gets compacted, check that list against GitHub before carrying on.
+In a temp file outside the repo, keep a list of every PR, its status and anything the cleanup or report needs. If your context gets compacted, check that list against GitHub before carrying on.
 
 ## Split
 
@@ -28,7 +28,7 @@ If you have to find the work first, like every slow query, send several agents t
 
 Read `keep-prs-small.md`, `start-with-the-data.md`, `easy-to-undo.md` and `keep-secrets-out.md` in `${CLAUDE_PLUGIN_ROOT}/principles/`, then break the task into PRs that follow them.
 
-Only plan what the task asks for or can't work without, and put anything else worth doing in the report. Start with the essentials, hardest part first.
+Only plan what the task asks for or can't work without, and put anything else worth doing in the report. Start with any data the rest builds on, then the essentials, hardest part first.
 
 List the files each PR will touch. If two share a file, or one depends on the other, they have to merge in order. The rest can run at the same time.
 
@@ -40,7 +40,7 @@ Give every agent, reviewers included, its own free ports, and its own test datab
 
 Builders and reviewers know how to test, push and open PRs, so only tell them what's particular to this task.
 
-Agents start in a worktree of this session's repo. For a task in another repo, give them its path, and have each one make a worktree of it outside both repos, run everything from there and follow its `CLAUDE.md`.
+Agents start in a worktree of this session's repo. For a task in another repo, give them its path, and have each one make a worktree of it outside both repos, run everything from there and follow its `CLAUDE.md`, not this repo's.
 
 If a PR has to wait for another, start its builder as soon as that one is open, and say which PR it builds on. Tell the builder whenever that PR changes, and once it merges.
 
@@ -86,7 +86,7 @@ Only ask the user when:
 
 For anything else, make the most sensible choice and keep going.
 
-Ask in a normal message, not with AskUserQuestion, so the other PRs keep moving. Pass the answer on to every builder and reviewer it affects.
+Ask in the last message of your turn, where the user will see it, and not with AskUserQuestion, so the other PRs keep moving. Pass the answer on to every builder and reviewer it affects.
 
 The user may be on their phone, so ask for something they can answer or do from there, or say why it needs their computer.
 
@@ -94,7 +94,7 @@ The user may be on their phone, so ask for something they can answer or do from 
 
 Once every PR has merged or been left open, stop anything this task left running, like a server or a hanging command.
 
-Delete what this task and any earlier run of it left behind: worktrees, local branches, test databases and temp files. Run each delete as its own command with exact paths. Keep the test scripts and any work that isn't on GitHub yet, and leave anything you're not sure the task made.
+Delete what this task and any earlier run of it left behind: worktrees, local branches, test databases and temp files. Run each delete as its own command with exact paths. Keep the test scripts, your list of PRs and any work that isn't on GitHub yet, and leave anything you're not sure the task made.
 
 Then pull the default branch in the user's own copy of the repo, if it's on that branch with no changes of its own. If that changes a lockfile, reinstall that folder's packages.
 
