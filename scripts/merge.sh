@@ -14,7 +14,7 @@ pr_field() {
   gh pr view "$pr" --json "$1" --jq ".$1"
 }
 
-lock="$(git rev-parse --path-format=absolute --git-common-dir)/wstack-merging"
+lock="$(git rev-parse --path-format=absolute --git-common-dir)/parrot-merging"
 names=$(gh repo view --json nameWithOwner,defaultBranchRef --jq '.nameWithOwner + " " + .defaultBranchRef.name')
 read -r repo default <<<"$names"
 
@@ -35,7 +35,7 @@ if [ "$state" != MERGED ]; then
   git fetch --quiet origin "$default" "pull/$pr/head"
   git merge-base --is-ancestor "origin/$default" "$commit" || refuse "it's missing the latest $default. Update it and have it reviewed again."
 
-  approval=$(gh api "repos/{owner}/{repo}/commits/$commit/status" --jq '.statuses[] | select(.context == "wstack/review").state')
+  approval=$(gh api "repos/{owner}/{repo}/commits/$commit/status" --jq '.statuses[] | select(.context == "parrot/review").state')
   [ "$approval" = success ] || refuse "no reviewer has approved its latest commit."
 
   gh pr merge "$pr" --squash --match-head-commit "$commit" --subject "$title (#$pr)" --body ""

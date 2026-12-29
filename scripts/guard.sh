@@ -10,7 +10,7 @@ block() {
   exit 2
 }
 
-cwd=$(field .cwd) || block "wstack can't check commands without jq. Ask the user to install it."
+cwd=$(field .cwd) || block "parrot can't check commands without jq. Ask the user to install it."
 command=$(field .tool_input.command)
 agent=$(field .agent_type)
 
@@ -31,14 +31,14 @@ moves="^ *(cd|git +-C) +($word) *(&&.*|push$rest)\$"
 elsewhere='[^a-z0-9](cd|pushd)[^a-z0-9]|git +(-|checkout|switch)|[^&>]&[^&>]'
 
 runs "$merges|$approves|$pushes" || exit 0
-[[ $agent == wstack:* ]] || grep -Eqs '": ?"(<command-(message|name)>/?|Launching skill: )wstack:ship[<"]' "$(field .transcript_path)" || exit 0
+[[ $agent == parrot:* ]] || grep -Eqs '": ?"(<command-(message|name)>/?|Launching skill: )parrot:ship[<"]' "$(field .transcript_path)" || exit 0
 
 if runs "$merges"; then
-  block "PRs are only merged with wstack's merge.sh."
+  block "PRs are only merged with parrot's merge.sh."
 fi
 
-if runs "$approves" && [ "$agent" != wstack:reviewer ]; then
-  block "Only a wstack:reviewer can approve a PR."
+if runs "$approves" && [ "$agent" != parrot:reviewer ]; then
+  block "Only a parrot:reviewer can approve a PR."
 fi
 
 runs "$pushes" || exit 0
@@ -53,7 +53,7 @@ fi
 branch=$(git -C "$cwd" -C "$folder" branch --show-current 2>/dev/null || git -C "$cwd" branch --show-current)
 
 if runs "$pushes$rest([ :+/\"']$protected|--all|--mirror)(\$|[[:space:];&|)>\"'])" || [[ $unnamed =~ $pushes && $branch =~ ^$protected$ ]]; then
-  [[ $agent == wstack:* || $(field .agent_id) ]] && block "Push your own branch instead of master or main, like this: cd <its folder> && git push origin HEAD:<branch>. Then open a PR if it needs one."
+  [[ $agent == parrot:* || $(field .agent_id) ]] && block "Push your own branch instead of master or main, like this: cd <its folder> && git push origin HEAD:<branch>. Then open a PR if it needs one."
   jq -n '{hookSpecificOutput: {
     hookEventName: "PreToolUse",
     permissionDecision: "ask",

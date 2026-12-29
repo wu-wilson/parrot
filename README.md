@@ -1,6 +1,6 @@
 ## ⚡ Overview
 
-**wstack** is a Claude Code plugin that repeats myself so I don't have to.
+**parrot** is a Claude Code plugin that repeats myself so I don't have to.
 
 ## 🌱 Install
 
@@ -9,19 +9,19 @@ You'll need [`gh`](https://cli.github.com), logged in with `gh auth login`, and 
 In Claude Code, run:
 
 ```
-/plugin marketplace add wu-wilson/wstack
-/plugin install wstack@wu-wilson
+/plugin marketplace add wu-wilson/parrot
+/plugin install parrot@wu-wilson
 ```
 
 ## 🪄 Skills
 
 | Skill | What it does |
 | --- | --- |
-| `/wstack:ship` | Splits a task into PRs, then builds, reviews and merges them |
-| `/wstack:explain` | Explains anything in plain words, or step by step if you ask |
-| `/wstack:reflect` | Turns your corrections from a session into rules, and ships the ones you approve |
-| `/wstack:humanize` | Rewrites whatever sounds like AI, without changing the meaning |
-| `/wstack:readme` | Writes or tidies a README in my usual format |
+| `/parrot:ship` | Splits a task into PRs, then builds, reviews and merges them |
+| `/parrot:explain` | Explains anything in plain words, or step by step if you ask |
+| `/parrot:reflect` | Turns your corrections from a session into rules, and ships the ones you approve |
+| `/parrot:humanize` | Rewrites whatever sounds like AI, without changing the meaning |
+| `/parrot:readme` | Writes or tidies a README in my usual format |
 
 Claude loads my design rules, app patterns, new project setup and principles by itself when it needs them.
 
@@ -30,8 +30,8 @@ Claude loads my design rules, app patterns, new project setup and principles by 
 #### 1. Clone the repository
 
 ```bash
-git clone https://github.com/wu-wilson/wstack.git
-cd wstack
+git clone https://github.com/wu-wilson/parrot.git
+cd parrot
 ```
 
 #### 2. Load the plugin

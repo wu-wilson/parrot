@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Take a task all the way to merged pull requests. Use only when the user runs it, picks it at the end of a run, or approves it in wstack:reflect.
+description: Take a task all the way to merged pull requests. Use only when the user runs it, picks it at the end of a run, or approves it in parrot:reflect.
 argument-hint: <task>
 ---
 
@@ -24,7 +24,7 @@ If this session started outside a git repo, builders and reviewers can't start, 
 
 Check for anything an earlier run of this task left behind: open or merged PRs, and local branches or worktrees with work that isn't in a PR. If there's any, have new builders pick up where it left off, and only plan the rest.
 
-If you have to find the work first, like every slow query, send several agents to look in different places, then check what they found. Tell them to follow the `wstack:principles` skill.
+If you have to find the work first, like every slow query, send several agents to look in different places, then check what they found. Tell them to follow the `parrot:principles` skill.
 
 Read `keep-prs-small.md`, `start-with-the-data.md`, `easy-to-undo.md` and `keep-secrets-out.md` in `${CLAUDE_PLUGIN_ROOT}/principles/`, then break the task into PRs that follow them.
 
@@ -34,7 +34,7 @@ List the files each PR will touch. If two share a file, or one depends on the ot
 
 ## Build
 
-Start a new `wstack:builder` for each PR, with the goal, the change it owns, the files you expect it to touch and any choices the user made. If a builder says its change should be more than one PR, split it.
+Start a new `parrot:builder` for each PR, with the goal, the change it owns, the files you expect it to touch and any choices the user made. If a builder says its change should be more than one PR, split it.
 
 Give every agent, reviewers included, its own free ports, and its own test database if the app needs one.
 
@@ -46,9 +46,9 @@ If a PR has to wait for another, start its builder as soon as that one is open, 
 
 ## Review
 
-Once a PR that changes code is open, start a `wstack:comment-cutter` with its number, just once per PR, and send what it finds to the PR's builder.
+Once a PR that changes code is open, start a `parrot:comment-cutter` with its number, just once per PR, and send what it finds to the PR's builder.
 
-Once any cuts are pushed and the PR is next to merge, start a new `wstack:reviewer` with its number, its goal, anything it leaves to another PR and the choices the user made, so the reviewer knows to question the rest.
+Once any cuts are pushed and the PR is next to merge, start a new `parrot:reviewer` with its number, its goal, anything it leaves to another PR and the choices the user made, so the reviewer knows to question the rest.
 
 Send any problem that blocks the PR to the same builder, then have a new reviewer check the fix. Tell it which commit the last review tested, and what that review found and covered.
 
@@ -106,7 +106,7 @@ Keep the pop-up short enough to read at a glance on a phone, and word it like yo
 
 Each label says what you'd do in a few plain words, so it makes sense by itself. Each description is one short sentence of about a dozen words. Always add a second one for anything that could change the user's mind, like a way around a check, or something it deletes or can't undo, but for nothing else.
 
-If the user picks one, that's their go-ahead, so run `wstack:ship` on it yourself. A deploy doesn't need a new run, so do it the way the project says, just this once, and check that the new version is live.
+If the user picks one, that's their go-ahead, so run `parrot:ship` on it yourself. A deploy doesn't need a new run, so do it the way the project says, just this once, and check that the new version is live.
 
 Save the report for the last message of your turn, because the user may never see text before a pop-up or a tool call. If they picked something, send it once the deploy is done or the next run's first agents are working.
 
