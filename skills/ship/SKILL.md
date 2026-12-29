@@ -86,7 +86,7 @@ Only ask the user when:
 
 For anything else, make the most sensible choice and keep going.
 
-Ask in a normal message, not with AskUserQuestion, so the other PRs keep moving. Pass the answer on to every builder and reviewer it affects.
+Ask in the last message of your turn, where the user will see it, and not with AskUserQuestion, so the other PRs keep moving. Pass the answer on to every builder and reviewer it affects.
 
 The user may be on their phone, so ask for something they can answer or do from there, or say why it needs their computer.
 
