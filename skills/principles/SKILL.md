@@ -8,6 +8,8 @@ user-invocable: false
 
 Each principle matters at a certain point in the work. When you reach that point, read its file in `${CLAUDE_PLUGIN_ROOT}/principles/` before you go on.
 
+At any point, only list environment variables by name, with `bash -c 'compgen -e'`, and never with their values, not even a filtered few.
+
 | When | Read |
 | --- | --- |
 | Splitting a task into PRs, or a PR into commits | `keep-prs-small.md` |
@@ -19,7 +21,7 @@ Each principle matters at a certain point in the work. When you reach that point
 | Adding a condition, a flag or a rule that may exist elsewhere | `one-home-per-rule.md` |
 | Writing something that can be retried, rerun or stopped halfway | `keep-it-idempotent.md` |
 | Changing or deleting stored data, testing with a database, or contacting real people | `easy-to-undo.md` |
-| Using a secret or personal data, checking environment variables or what's running, or committing or posting anything | `keep-secrets-out.md` |
+| Using a secret or personal data, inspecting a running program, or committing or posting anything | `keep-secrets-out.md` |
 | Writing docs, or changing something that docs, docstrings or comments describe | `keep-docs-true.md` |
 | Fixing a bug, or reviewing a fix | `fix-root-causes.md` |
 | Trying a third fix for the same problem | `question-the-assumption.md` |
@@ -35,7 +37,7 @@ Some work also has a skill to follow, in `${CLAUDE_PLUGIN_ROOT}/skills/`:
 
 ## Cleanup
 
-Whenever you finish testing, stop everything you started, background commands included, and nothing else. Then delete your test data, but keep your test scripts outside the repo.
+Whenever you finish testing, stop everything you started, background commands included, and nothing else. Check what's still running with `ps axo pid,command | grep <name>`, not `pgrep -fl`, which can print a program's environment. Then delete your test data, but keep your test scripts outside the repo.
 
 Run each delete as its own command with exact paths, because one that's hard to check can stop and ask the user for permission.
 
