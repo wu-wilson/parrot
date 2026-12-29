@@ -35,7 +35,7 @@ Some work also has a skill to follow, in `${CLAUDE_PLUGIN_ROOT}/skills/`:
 
 ## Cleanup
 
-Whenever you finish testing, stop everything you started, background commands included, and nothing else. Then delete your test data, but keep your test scripts outside the repo.
+Whenever you finish testing, stop everything you started, background commands included, and nothing else. Then delete your test data, screenshots, builds, logs and copied packages, but keep your test scripts outside the repo.
 
 Run each delete as its own command with exact paths, because one that's hard to check can stop and ask the user for permission.
 
