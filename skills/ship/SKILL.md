@@ -44,6 +44,8 @@ Agents start in a worktree of this session's repo. For a task in another repo, g
 
 If a PR has to wait for another, start its builder as soon as that one is open, and say which PR it builds on. Tell the builder whenever that PR changes, and once it merges.
 
+Once the first builders are working, use the last message of your turn to link to any repo you created and say if it's private.
+
 ## Review
 
 Once a PR that changes code is open, start a `wstack:comment-cutter` with its number, just once per PR, and send what it finds to the PR's builder.
