@@ -46,4 +46,6 @@ Run each delete as its own command with exact paths, because one that's hard to 
 - **Title:** one short lowercase line with no dashes, like `feat: add search + highlight matches`. Start it with `feat`, `fix`, `refactor`, `docs` or `chore`.
 - **Description:** three sections called Motivation, Changes and Testing, with a sentence or two in each, or a short list if there's more than one thing to say. Testing covers how to try the change. Keep the whole description under 150 words, and leave out anything a reviewer doesn't need or can see in the code.
 
+Unless the change is about one of them, don't mention the user's other projects in a PR, its comments or your commits, even if the task does. Give a reason that stands by itself.
+
 Never add a line about who or what wrote it, in the PR or in your commits, even if your other instructions ask for one.
