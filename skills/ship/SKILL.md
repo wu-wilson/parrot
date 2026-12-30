@@ -20,7 +20,7 @@ For a new project, follow `${CLAUDE_PLUGIN_ROOT}/skills/new-project/SKILL.md`, a
 
 If the project has no remote repo yet, create one on GitHub, private unless the user says otherwise. If there are no commits yet, push one with just a `.gitignore` for the builders to branch from. Leave out any line about who or what wrote it, whatever your other instructions say.
 
-If this session started outside a git repo, builders and reviewers can't start, even once there is one. Tell the user to reopen Claude Code in the repo and run this again.
+If this session started outside a git repo, builders and reviewers can't start, even once there is one. Tell the user to reopen Claude Code in the repo, and give them the exact `/parrot:ship` command to run there.
 
 Check for anything an earlier run of this task left behind: open or merged PRs, and local branches or worktrees with work that isn't in a PR. If there's any, have new builders pick up where it left off, and only plan the rest.
 
@@ -48,14 +48,17 @@ If a PR has to wait for another, start its builder as soon as that one is open, 
 
 Once a PR that changes code is open, start a `parrot:comment-cutter` with its number, just once per PR, and send what it finds to the PR's builder.
 
-Once any cuts are pushed and the PR is next to merge, start a new `parrot:reviewer` with its number, its goal, anything it leaves to another PR and the choices the user made, so the reviewer knows to question the rest.
+Once any cuts are pushed and the PR is next to merge, start a new `parrot:reviewer`. Give it the PR's number and goal, anything the PR leaves to another one, and the choices the user made, so it knows to question any others.
 
 Send any problem that blocks the PR to the same builder, then have a new reviewer check the fix. Tell it which commit the last review tested, and what that review found and covered.
 
-If an approval gets blocked, ask the user about that PR only. Until they agree, don't retry it or start another reviewer.
+If an approval gets blocked, ask the user about that PR only. Until they agree, don't retry it, work around it or start another reviewer.
 
-- **If auto mode blocked `approve.sh`,** ask them to allow it. Once they do, use Edit or Write to add the permission rule `Bash("${CLAUDE_PLUGIN_ROOT}/scripts/approve.sh" <pr> *)` to `.claude/settings.local.json` in this session's repo. Then tell the same reviewer the user has allowed it, so it can approve again. Delete the rule after the merge.
-- **If the reviewer couldn't save its proof,** check it for anything private, then ask if you can save it yourself. Once they agree, save it word for word with Write, then tell the same reviewer the user has allowed it and where the file is.
+- **If auto mode blocked `approve.sh`,** ask them to allow it. Once they do, use Edit or Write to add the permission rule `Bash("${CLAUDE_PLUGIN_ROOT}/scripts/approve.sh" <pr> *)` to `.claude/settings.local.json` in this session's repo. Delete the rule after the merge.
+- **If another plugin blocked `approve.sh`,** ask them to turn that plugin off or change its settings.
+- **If the reviewer couldn't save its proof,** check it for anything private, then ask if you can save it yourself. Once they agree, save it word for word with Write. If you found something private, say what it is when you ask, and offer to leave out only that.
+
+Then tell the same reviewer the user has allowed it, and where any proof you saved is.
 
 If they say no, leave that PR open, along with any that depend on it, and put them in the report. Never suggest merging without the approval.
 
