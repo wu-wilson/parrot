@@ -26,7 +26,7 @@ Before opening or approving a PR, read the whole plugin, not only what changed, 
 - The comment cutter is meant to sound fierce.
 - The comment cutter has its own copy of the cleanup, `ps` and environment variable rules, because loading the principles skill makes it review commit messages too.
 - `scripts/guard.sh` reads a command's whole text, so even an `echo` that names a merge or deploy command gets blocked. Test it with examples in a file outside the repo.
-- The guard blocks deploys from agents, because smaller models sometimes ran one even with the rule against it. It checks any `.sh` file the command starts too, but not the scripts that file calls. The main session isn't blocked, because ship deploys from there.
+- The guard blocks deploys from agents, because smaller models sometimes ran one even with the rule against it. It also checks most `.sh` files a command starts, but not the scripts those call. The main session isn't blocked, because ship deploys from there.
 
 ## Do NOT
 
