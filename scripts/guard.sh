@@ -38,7 +38,9 @@ named="(( +-([dfqu]+|-delete))* +((HEAD|$name):)?$name){2,}( +2>&1)? *(\$|;|&&|[
 moves="^ *(cd|git +-C) +($word) *(&&.*|push$rest)\$"
 elsewhere='[^a-z0-9](cd|pushd)[^a-z0-9]|git +(-|checkout|switch)|[^&>]&[^&>]'
 run_script="(npm|pnpm|yarn|bun)( +(run(-script)?|workspaces? +$word|-$word( +$word)?))* +[\"']?"
-deploys="(${run_script}deploy|gh-pages$rest +-(d|-dist)|railway$rest +(up|down|(re)?deploy|restart|apply))([^[:lower:]./]|\$)"
+flags="( +(-$word( +$word)?|\\\\.))*"
+command_ends=$'( *([;&|)>"\'`\\\\\n]|[0-9]>|$)| +(-[^ ]|[./]))'
+deploys="(${run_script}deploy|gh-pages[^[:space:]]*$flags +-(d|-dist))([^[:lower:]./]|\$)|railway(/cli[^ ]*)?( +(config|service|deployment))?$flags +(up|down|(re)?deploy|restart|apply)$command_ends"
 sh_file="[^[:space:]\"';&|()]+\.sh"
 runs_sh_file="(^|[;&|(])( *(if|do|then|time|timeout|[0-9]+[a-z]?|[[:alnum:]_]+=$word|[^ .]*(sh|env)|source|\.|-([^ n]+|-$word)) )* *[\"']?$sh_file"
 
