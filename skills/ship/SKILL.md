@@ -52,7 +52,10 @@ Once any cuts are pushed and the PR is next to merge, start a new `parrot:review
 
 Send any problem that blocks the PR to the same builder, then have a new reviewer check the fix. Tell it which commit the last review tested, and what that review found and covered.
 
-If auto mode blocks the approval, ask the user to allow `approve.sh` for that PR only. Until they agree, don't retry it or start another reviewer. Once they do, add the permission rule `Bash("${CLAUDE_PLUGIN_ROOT}/scripts/approve.sh" <pr> *)` to `.claude/settings.local.json` in this session's repo with Edit or Write, tell the same reviewer the user has allowed it so it can approve again, and delete the rule after the merge.
+If an approval gets blocked, ask the user about that PR only. Until they agree, don't retry it or start another reviewer.
+
+- **If auto mode blocked `approve.sh`,** ask them to allow it. Once they do, use Edit or Write to add the permission rule `Bash("${CLAUDE_PLUGIN_ROOT}/scripts/approve.sh" <pr> *)` to `.claude/settings.local.json` in this session's repo. Then tell the same reviewer the user has allowed it, so it can approve again. Delete the rule after the merge.
+- **If the reviewer couldn't save its proof,** check it for anything private, then ask if you can save it yourself. Once they agree, save it word for word with Write, then tell the same reviewer the user has allowed it and where the file is.
 
 If they say no, leave that PR open, along with any that depend on it, and put them in the report. Never suggest merging without the approval.
 
@@ -82,7 +85,7 @@ Only ask the user when:
 - something can't be undone, like deleting data or messaging real people
 - a secret got out, or the work needs one that only they have
 - a live app needs a change by hand before a PR can merge, like applying `schema.sql` or `railway.ts`
-- auto mode blocks an approval
+- an approval gets blocked
 
 For anything else, make the most sensible choice and keep going.
 
