@@ -22,6 +22,10 @@ from_agent() {
   [[ $agent == parrot:* || $(field .agent_id) ]]
 }
 
+script_contents() {
+  grep -oE "$runs_sh_file" <<<"$command" | grep -oE "$sh_file\$" | (cd "$cwd"; cd "$folder"; xargs cat) 2>/dev/null
+}
+
 repo='(-(R|-repo)[ =]+[^ ]+ +)?'
 merges="gh +${repo}pr +${repo}merge|/pulls/[^/ ]+/merge|mergePullRequest"
 approves="approve\.sh[\"']? +[\"\$0-9]|repos/[^ ]+/statuses/"
@@ -33,32 +37,19 @@ name='[[:lower:]0-9][[:lower:]0-9._/-]*'
 named="(( +-([dfqu]+|-delete))* +((HEAD|$name):)?$name){2,}( +2>&1)? *(\$|;|&&|[|)])"
 moves="^ *(cd|git +-C) +($word) *(&&.*|push$rest)\$"
 elsewhere='[^a-z0-9](cd|pushd)[^a-z0-9]|git +(-|checkout|switch)|[^&>]&[^&>]'
-unquoted=$'(^|\n|["\'] *[;&|]|\\$\\(|[^\\]`|sh +-l?c +["\'])("(\\\\.|[^"\\\n])*"|\'[^\'\n]*\'|\\\\.|[^"\'\\\n])*'
-arg='[^[:space:];&|]+'
-flags="( +(-|workspaces? +)$arg( +$arg)?)*"
-npm="(npm|pnpm|yarn|bun)$flags( +run(-script)?$flags)? +[\"']?"
-picked="$npm\\$"
-option='(^|[^[:alnum:]-])deploy([^[:alnum:]-]|$)'
-deploys="$unquoted(${npm}deploy|gh-pages$rest +-(d|-dist)|railway$rest +(up|down|(re)?deploy|restart|apply))([^[:lower:]./]|\$)|$picked.*$option|$option.*$picked"
-file="[^[:space:]\"';&|()]+\.sh"
-starts="(^|[;&|(]|[[:upper:]]=[^ ]*|sh|do|then|time|timeout +[^ ]+)( +-[^ n]+)* *[\"']?$file"
+run_script="(npm|pnpm|yarn|bun)( +(run(-script)?|workspaces? +$word|-$word( +$word)?))* +[\"']?"
+deploys="(${run_script}deploy|gh-pages$rest +-(d|-dist)|railway$rest +(up|down|(re)?deploy|restart|apply))([^[:lower:]./]|\$)"
+sh_file="[^[:space:]\"';&|()]+\.sh"
+runs_sh_file="(^|[;&|(])( *(if|do|then|time|timeout|[0-9]+[a-z]?|[[:alnum:]_]+=$word|[^ .]*(sh|env)|source|\.|-([^ n]+|-$word)) )* *[\"']?$sh_file"
+
+runs "$merges|$approves|$pushes" || { runs "$deploys|$sh_file" && from_agent; } || exit 0
+[[ $agent == parrot:* ]] || grep -Eqs '": ?"(<command-(message|name)>/?|Launching skill: )parrot:ship[<"]' "$(field .transcript_path)" || exit 0
 
 folder=.
 if runs "$moves"; then
   folder=$(tr -d "\"'\\\\" <<<"${BASH_REMATCH[2]}")
   [[ ${BASH_REMATCH[5]} =~ $elsewhere ]] && folder=.
 fi
-
-scripts() {
-  grep -oE "$starts" <<<"$command" | grep -oE "$file\$" | (cd "$cwd"; cd "$folder"; xargs cat) 2>/dev/null
-}
-
-deploying() {
-  runs "$deploys|$file" && from_agent && [[ $command$'\n'$(scripts) =~ $deploys ]]
-}
-
-runs "$merges|$approves|$pushes" || deploying || exit 0
-[[ $agent == parrot:* ]] || grep -Eqs '": ?"(<command-(message|name)>/?|Launching skill: )parrot:ship[<"]' "$(field .transcript_path)" || exit 0
 
 if runs "$merges"; then
   block "PRs are only merged with parrot's merge.sh."
@@ -68,8 +59,8 @@ if runs "$approves" && [ "$agent" != parrot:reviewer ]; then
   block "Only a parrot:reviewer can approve a PR."
 fi
 
-if deploying; then
-  block "Only the main session can deploy. Test the parts that are safe, like the build, and say in your reply that the deploy wasn't run. If your task asks for one, reply that it's ready, so the main session can run it. If this only mentions a deploy, like in a commit message, put the text in a file and pass that."
+if from_agent && [[ $command$'\n'$(script_contents) =~ $deploys ]]; then
+  block "Only the main session can deploy. Test the parts that are safe, like the build, and say in your reply that the deploy wasn't run. If your task asks for one, reply that it's ready, so the main session can run it. If you only meant to mention a deploy or search for one, say \"deploy\" without the full command, or put the text in a file."
 fi
 
 runs "$pushes" || exit 0
