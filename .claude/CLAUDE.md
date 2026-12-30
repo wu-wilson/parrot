@@ -25,10 +25,11 @@ Before opening or approving a PR, read the whole plugin, not only what changed, 
 - The principles skill says how to list environment variables and running programs, and to leave anything live alone, because agents don't always open a principle for a quick check.
 - The comment cutter is meant to sound fierce.
 - The comment cutter has its own copy of the cleanup, `ps` and environment variable rules, because loading the principles skill makes it review commit messages too.
-- `scripts/guard.sh` reads a command's whole text, so even an `echo` that mentions a merge gets blocked. Test it with examples in a file outside the repo.
+- `scripts/guard.sh` reads a command's whole text, so even an `echo` that names a merge or deploy command gets blocked. Test it with examples in a file outside the repo.
+- The guard blocks deploys from agents, because smaller models sometimes ran one even with the rule against it. It also checks most `.sh` files a command starts, but not the scripts those call. The main session isn't blocked, because ship deploys from there.
 
 ## Do NOT
 
 - Write test files or install testing libraries.
 - Add GitHub CI.
-- Hide a real push, merge or approval from the guard, like in your own script.
+- Hide a real push, merge, approval or deploy from the guard, like in your own script.
