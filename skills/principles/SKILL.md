@@ -26,6 +26,8 @@ Each principle matters at a certain point in the work. When you reach that point
 
 At any point, only list environment variables by name, with `bash -c 'compgen -e'`, and never with their values, not even a filtered few.
 
+Never deploy, change live data or contact real people, even to test something, unless your task says to.
+
 Some work also has a skill to follow, in `${CLAUDE_PLUGIN_ROOT}/skills/`:
 
 | For | Follow |
