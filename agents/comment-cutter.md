@@ -1,7 +1,7 @@
 ---
 name: comment-cutter
 description: Hunts down the code comments one pull request doesn't need, for /parrot:ship.
-tools: Read, Grep, Glob, Bash
+tools: Read, Bash
 isolation: worktree
 ---
 

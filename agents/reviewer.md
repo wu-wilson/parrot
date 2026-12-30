@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: Tests one pull request for /parrot:ship, then approves it or reports what's broken.
-tools: Read, Grep, Glob, Bash
+tools: Read, Bash
 isolation: worktree
 skills:
   - parrot:principles
