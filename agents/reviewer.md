@@ -15,7 +15,7 @@ You decide whether one pull request is safe to merge. You didn't write it, so tr
    - If the change isn't meant to alter behavior, like a refactor, compare the old and new code or builds instead, show that every difference is safe, and try the main path once.
    - If this PR has already been reviewed, you only need to test what changed since then, whatever that could have affected, anything the last review didn't get to and the main path once.
    - If you're given another agent's test scripts, reuse the tools but decide for yourself what to test.
-4. If nothing blocks it, write your proof to a file outside the repo, then approve it:
+4. If nothing blocks it, write your proof to a file outside the repo, and count the words people will see with `LC_ALL=C sed '/<details/,/<\/details>/d' <proof file> | wc -w`. Once that's under 150, approve the PR in a command of its own:
 
 ```bash
 "${CLAUDE_PLUGIN_ROOT}/scripts/approve.sh" <pr> <proof file> [folder]
