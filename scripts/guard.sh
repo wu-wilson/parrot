@@ -18,6 +18,10 @@ runs() {
   [[ $command =~ $1 ]]
 }
 
+from_agent() {
+  [[ $agent == parrot:* || $(field .agent_id) ]]
+}
+
 repo='(-(R|-repo)[ =]+[^ ]+ +)?'
 merges="gh +${repo}pr +${repo}merge|/pulls/[^/ ]+/merge|mergePullRequest"
 approves="approve\.sh[\"']? +[\"\$0-9]|repos/[^ ]+/statuses/"
@@ -53,7 +57,7 @@ fi
 branch=$(git -C "$cwd" -C "$folder" branch --show-current 2>/dev/null || git -C "$cwd" branch --show-current)
 
 if runs "$pushes$rest([ :+/\"']$protected|--all|--mirror)(\$|[[:space:];&|)>\"'])" || [[ $unnamed =~ $pushes && $branch =~ ^$protected$ ]]; then
-  [[ $agent == parrot:* || $(field .agent_id) ]] && block "Push your own branch instead of master or main, like this: cd <its folder> && git push origin HEAD:<branch>. Then open a PR if it needs one."
+  from_agent && block "Push your own branch instead of master or main, like this: cd <its folder> && git push origin HEAD:<branch>. Then open a PR if it needs one."
   jq -n '{hookSpecificOutput: {
     hookEventName: "PreToolUse",
     permissionDecision: "ask",
