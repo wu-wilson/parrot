@@ -62,7 +62,7 @@ if runs "$approves" && [ "$agent" != parrot:reviewer ]; then
 fi
 
 if from_agent && [[ $command$'\n'$(script_contents) =~ $deploys ]]; then
-  block "Only the main session can deploy. Test the parts that are safe, like the build, and say in your reply that the deploy wasn't run. If your task asks for one, reply that it's ready, so the main session can run it. If you only meant to mention a deploy or search for one, say \"deploy\" without the full command, or put the text in a file."
+  block "Only the main session can deploy. Test the parts that are safe, like the build, and say in your reply that the deploy wasn't run. If your task asks for one, reply that it's ready, so the main session can run it. If you only meant to mention a deploy or search for one, say \"deploy\" without the full command, or save the text with Write."
 fi
 
 runs "$pushes" || exit 0
