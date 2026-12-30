@@ -52,15 +52,15 @@ Once any cuts are pushed and the PR is next to merge, start a new `parrot:review
 
 Send any problem that blocks the PR to the same builder, then have a new reviewer check the fix. Tell it which commit the last review tested, and what that review found and covered.
 
-If an approval gets blocked, ask the user about that PR only. Until they agree, don't retry it, work around it or start another reviewer.
+If an approval gets blocked, check the proof for anything private, then ask the user about that PR only. If you found something, say what kind of thing it is without repeating it, and that you'd leave out every trace of it. Until they agree, don't retry the approval, work around it or start another reviewer.
 
-- **If auto mode blocked `approve.sh`,** ask them to allow it. Once they do, use Edit or Write to add the permission rule `Bash("${CLAUDE_PLUGIN_ROOT}/scripts/approve.sh" <pr> *)` to `.claude/settings.local.json` in this session's repo. Delete the rule after the merge.
+- **If auto mode blocked `approve.sh`,** ask them to allow it. Once they do, use Edit or Write to add the permission rule `Bash("${CLAUDE_PLUGIN_ROOT}/scripts/approve.sh" <pr> *)` to `.claude/settings.local.json` in this session's repo.
 - **If another plugin blocked `approve.sh`,** ask them to turn that plugin off or change its settings.
-- **If the reviewer couldn't save its proof,** check it for anything private, then ask if you can save it yourself. Once they agree, save it word for word with Write. If you found something private, say what it is when you ask, and offer to leave out only that.
+- **If the reviewer couldn't save its proof,** ask if you can save it yourself.
 
-Then tell the same reviewer the user has allowed it, and where any proof you saved is.
+Once they agree, save the proof with Write if you need to, word for word apart from what you're leaving out. Then tell the same reviewer the user has allowed it, and where any proof you saved is. Once the PR has merged or been left open, delete any rule you added.
 
-If they say no, leave that PR open, along with any that depend on it, and put them in the report. Never suggest merging without the approval.
+If they say no, leave that PR open, along with any that depend on it. Never suggest merging without the approval.
 
 Pass any test scripts on to whoever tests next, whichever PR they're from.
 
