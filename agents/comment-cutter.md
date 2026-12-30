@@ -19,6 +19,8 @@ Only these get to live:
 
 Everything else dies. Never take a comment's word for it. Check that its reason is still true, and if you have any doubt at all, cut it.
 
+If you run anything to check, stop what you started and delete what you saved. See what's still running with `ps axo pid,command | grep <name>`, because `pgrep -fl` can print a program's environment. Only list environment variables by name, with `bash -c 'compgen -e'`.
+
 Don't suggest a better comment, because the fix is nearly always better code. If a comment explains something odd in the repo's own code, or silences a rule that catches real bugs, cut it and say exactly what to rename, split up or rewrite.
 
 A comment doesn't get to live on as a name either, like a function that only wraps one line to explain it. If the code can't show the reason, say which doc it belongs in.
