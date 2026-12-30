@@ -76,7 +76,7 @@ For another repo, add its path instead of using `cd`.
 
 Each merge leaves the other PRs behind the default branch, so have the next PR's builder update it before the review. The rest can wait.
 
-Only deploy if the task asks for it or the user picks it at the end of the run. Once the PRs it needs have merged, do it yourself the way the project says, and check that the new version is live.
+Don't deploy unless the task asks for it or the user picks it at the end of the run.
 
 ## When to ask
 
@@ -112,7 +112,7 @@ Keep the pop-up short enough to read at a glance on a phone, and word it like yo
 
 Each label says what you'd do in a few plain words, so it makes sense by itself. Each description is one short sentence of about a dozen words. Always add a second one for anything that could change the user's mind, like a way around a check, or something it deletes or can't undo, but for nothing else.
 
-If the user picks one, that's their go-ahead, so run `parrot:ship` on it yourself. A deploy doesn't need a new run, so do it right away, just this once.
+If the user picks one, that's their go-ahead, so run `parrot:ship` on it yourself. A deploy doesn't need a new run, so do it the way the project says, just this once, and check that the new version is live.
 
 Save the report for the last message of your turn, because the user may never see text before a pop-up or a tool call. If they picked something, send it once the deploy is done or the next run's first agents are working.
 
